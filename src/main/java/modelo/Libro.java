@@ -4,35 +4,177 @@
  */
 package modelo;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author kaysc
  */
 public class Libro {
-    private String titulo;
-    private String introduccion;
 
-    public Libro(String titulo, String introduccion) {
-        this.titulo = titulo;
-        this.introduccion = introduccion;
+    private ArrayList<Pagina> paginas = new ArrayList<>();
+    private PaginaActividad[][] preguntas = new PaginaActividad[3][5];
+    private int[][] historial = new int[3][15];
+    private int intentos = 0;
+
+    public Libro() {
+        mostrarHistoria();
+        cargarActividades();
     }
 
-    public String getTitulo() {
-        return titulo;
+    public void mostrarHistoria() {
+
+        paginas.add(new PaginaInformativa("Introducción",
+                "En lo más alto de las nubes"
+                + "\nvive Mamá Arcoíris, una gata mágica"
+                + "\ncuyo pelaje lleva en su pelaje"
+                + "\nlos colores del arcoíris."
+                + "\n\nElla tiene tres pequeños hijitos"
+                + "\nToronja, Limón y Uva."
+                + "\nJunto a ellos, salta de nube en"
+                + "\nnube formando arcoíris por todo"
+                + "\nel cielo",
+                1));
+
+        paginas.add(new PaginaInformativa("Introducción",
+                "Mientras juegan, Mamá Arcoíris les "
+                + "\nenseña sobre los colores en "
+                + "\nsus pelajes. Como cada uno lleva"
+                + "\nun color primario y uno secundario."
+                + "\n\nLes dice que el rojo, el amarillo "
+                + "\ny el azul son los primarios que "
+                + "\nal unirse, forman los secundarios "
+                + "\nnaranja, verde y morado.", 2));
+
+        paginas.add(new PaginaInformativa("Introducción",
+                "También les habla de cómo los"
+                + "\ncolores que recuerdan al sol, al"
+                + "\nfuego y a la alegría como el rojo, "
+                + "\nel naranja y el amarillo se los "
+                + "\nconoce como cálidos. Mientras"
+                + "\nque los que recuerdan al agua, "
+                + "\nal bosque y a la calma, como el "
+                + "\nverde, el azul y el morado se los"
+                + "\nllama colores fríos", 3));
+
+        paginas.add(new PaginaInformativa("Introducción",
+                "Una tarde, un viento travieso "
+                + "\ndispersó a sus tres hijitos por "
+                + "\nlos jardines de la Tierra. "
+                + "\nMuy preocupada, Mamá Arcoíris "
+                + "\nbajó por un rayo de luz para "
+                + "\nrescatarlos", 4));
+
+        paginas.add(new PaginaInformativa("Capítulo 1: "
+                + "\nEl rastro cálido de Toronja",
+                "En un huerto soleado lleno de"
+                + "\n fresas y mandarinas encontró a"
+                + "\nToronja"
+                + "\n\nSu pelaje ROJO y NARANJA  "
+                + "\nbrillaba como el atardecer. ", 5));
+
+        paginas.add(new PaginaInformativa("Capítulo 1: "
+                + "\nEl rastro cálido de Toronja",
+                "Mamá Arcoíris lo llamó desde "
+                + "lejos, y agarró una mandarina "
+                + "para recordarle que el precioso"
+                + " color del fruto era el mismo "
+                + "que había en su pelaje. "
+                + "También le indicó que el rojo de"
+                + " las fresas y el amarillo del "
+                + "sol formaban este color", 6));
+
+        paginas.add(new PaginaInformativa("Capítulo 1: "
+                + "\nEl rastro cálido de Toronja",
+                "¡Toronja feliz de aprender algo "
+                + "nuevo subió al lomo de mamá"
+                + "\nArcoiris para buscar a sus "
+                + "\nhermanos!", 7));
+
+        paginas.add(new PaginaInformativa("Capítulo 2: "
+                + "\nLa travesura de Limón",
+                "Junto a Toronja, Mamá Arcoíris "
+                + "\nllegó a un prado lleno de"
+                + "\ngirasoles y árboles frondosos."
+                + "\nEscondido entre las hojas de "
+                + "\nun limonero escuchó un dulce"
+                + "\nmaullido: ¡era LIMÓN!"
+                + "\n\nSu pelaje amarillo y verde "
+                + "\nse confundía con el pasto fresco.", 8));
+
+        paginas.add(new PaginaInformativa("Capítulo 2: "
+                + "\nLa travesura de Limón",
+                "Mamá Arcoíris lo abrazó feliz"
+                + "y le explicó que su pelaje verde "
+                + "como el pasto es un color "
+                + "secundario que nace de la "
+                + "combinación del amarillo de "
+                + "los girasoles y el azul que hay"
+                + " en el cielo", 9));
+
+        paginas.add(new PaginaInformativa("Capítulo 2: "
+                + "\nLa travesura de Limón",
+                "Limón encantado, se llevó un "
+                + "\ngirasol para acompañarlos y "
+                + "\ncontinuar con la búsqueda", 10));
+
+        paginas.add(new PaginaInformativa("Capítulo 3: "
+                + "\nEl sueño nocturno de Uva",
+                "Al caer la tarde, junto a un lago"
+                + "\ntranquilo y un jardín de lavandas,"
+                + "\nMamá Arcoíris encontró al más "
+                + "\npequeño acurrucado mirando las "
+                + "\nestrellas. "
+                + "\n\nSu pelaje azul y morado"
+                + "\nbrillaba bajo la luna.", 11));
+
+        paginas.add(new PaginaInformativa("Capítulo 3: "
+                + "\nEl sueño nocturno de Uva",
+                "Sus hermanitos saltaron contentos"
+                + "\nde verlo, y mientras Uva "
+                + "\ntomaba una flor de recuerdo, "
+                + "\nsu madre le decía que el color"
+                + "\nmorado de la lavanda surge de la"
+                + "\ncombinación del azul y el rojo", 12));
+
+        paginas.add(new PaginaInformativa("Capítulo 3: "
+                + "\nEl sueño nocturno de Uva",
+                "Con sus tres hijos reunidos, "
+                + "\nvolvieron juntos a las nubes"
+                + "\na formar el gran Miau-rcoiris", 13));
+
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
+    public void cargarActividades() {
+
+        String[] opciones1 = {"Azul y Amarillo", "Rojo y Amarillo", "Rojo y Azul"};
+        String[] opciones2 = {"Rojo, Amarillo y Azul", "Naranja, Verde y Morado", "Rojo, Naranja y Amarillo"};
+        String[] opciones3 = {"Ambos son colores cálidos", "Ambos son colores fríos", "El azul es cálido y el morado es frío"};
+        String[] opciones4 = {"Morado", "Naranja", "Verde"};
+        String[] opciones5 = {"Toronja", "Limón", "Uva"};
+
+        preguntas[0][0] = new ActividadMultiple(opciones1, "Rojo y Amarillo", "¿Qué combinación de colores crea el color naranja del pelaje de Toronja?", "Selecciona la respuesta segun la historia", 1);
+        preguntas[0][1] = new ActividadMultiple(opciones2, "Rojo, Amarillo y Azul", "¿Cuál grupo contiene los colores primarios?", "Selecciona la respuesta segun la historia", 2);
+        preguntas[0][2] = new ActividadMultiple(opciones3, "Ambos son colores fríos", "¿Cómo se clasifican los colores del pelaje de Uva según su temperatura?", "Selecciona la respuesta segun la historia", 3);
+        preguntas[0][3] = new ActividadMultiple(opciones4, "Verde", "¿Qué color nace al mezclar el amarillo del sol con el azul del océano?", "Selecciona la respuesta segun la historia", 4);
+        preguntas[0][4] = new ActividadMultiple(opciones5, "Limón", "¿Qué gatito tiene en su pelaje un color cálido y un color frío?", "Selecciona la respuesta segun la historia", 5);
+
+        preguntas[1][0] = new ActividadVerdaderoFalso(true, "El color rojo del pelaje de Toronja es un color cálido y primario", "Indique si el enunciado es verdadero o falso", 6);
+        preguntas[1][1] = new ActividadVerdaderoFalso(false, "El color morado del pelaje de Uva es un color primario", "Indique si el enunciado es verdadero o falso", 7);
+        preguntas[1][2] = new ActividadVerdaderoFalso(true, "El verde es un color frío que se forma combinando amarillo y azul", "Indique si el enunciado es verdadero o falso", 8);
+        preguntas[1][3] = new ActividadVerdaderoFalso(false, "Los colores cálidos son el azul, el verde y el morado", "Indique si el enunciado es verdadero o falso", 9);
+        preguntas[1][4] = new ActividadVerdaderoFalso(true, "Los colores secundarios nacen al mezclar dos colores primarios", "Indique si el enunciado es verdadero o falso", 10);
+
+        preguntas[2][0] = new ActividadArrastrar("Verde", "Frío", "El color verde es...", "Clasifica los colores en cálidos o fríos", 11);
+        preguntas[2][0] = new ActividadArrastrar("Rojo", "Cálido", "El rojo verde es...", "Clasifica los colores en cálidos o fríos", 12);
+        preguntas[2][0] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Clasifica los colores en cálidos o fríos", 13);
+        preguntas[2][0] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Clasifica los colores en cálidos o fríos", 14);
+        preguntas[2][0] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Clasifica los colores en cálidos o fríos", 15);
+
     }
 
-    public String getIntroduccion() {
-        return introduccion;
+    public PaginaActividad obtenerPregunta(int tipo, int numero) {
+        return preguntas[tipo][numero];
     }
 
-    public void setIntroduccion(String introduccion) {
-        this.introduccion = introduccion;
-    }
-    
-    
-    
 }
