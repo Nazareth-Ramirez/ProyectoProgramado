@@ -15,14 +15,14 @@ import vista.GUI_Menu;
  *
  * @author Usuario
  */
-public class ControladorLibro implements ActionListener {
+public class ControladorMenu implements ActionListener {
     
    private GUI_Menu vistaMenu;
     private GUI_Inicio vistaInicio;
     private Libro modelo;
     private Progreso progreso;
 
-    public ControladorLibro(GUI_Menu vistaMenu, GUI_Inicio vistaInicio) {
+    public ControladorMenu(GUI_Menu vistaMenu, GUI_Inicio vistaInicio) {
         this.vistaMenu = vistaMenu;
         this.vistaInicio = vistaInicio;
         modelo = new Libro();

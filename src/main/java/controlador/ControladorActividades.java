@@ -28,7 +28,8 @@ public class ControladorActividades implements ActionListener {
     private GUI_ActividadVoF vistaVoF;
     private Libro modelo;
     private Progreso progreso;
-
+    
+    
     private int numeroCapitulo;
     private int indicePregunta;
     private boolean preguntaRespondida;
@@ -155,6 +156,7 @@ public class ControladorActividades implements ActionListener {
         PaginaActividad pregunta = modelo.obtenerPregunta(numeroCapitulo, indicePregunta);
         String respuesta;
         boolean correcta;
+        
 
         if (numeroCapitulo == 0) {
             ActividadMultiple multiple = (ActividadMultiple) pregunta;
@@ -190,13 +192,18 @@ public class ControladorActividades implements ActionListener {
 
         }
         preguntaRespondida = true;
+        
+        
 
         if (correcta) {
             ReproductorSonido.reproducir("correcto.mp3");
             JOptionPane.showMessageDialog(vistaActividad, "¡La respuesta es correcta!");
+            
         } else {
             ReproductorSonido.reproducir("incorrecto.mp3");
             JOptionPane.showMessageDialog(vistaActividad, "La respuesta es incorrecta.");
+            JOptionPane.showMessageDialog(vistaActividad, pregunta.getPista());
+            
         }
     }
 
@@ -231,7 +238,7 @@ public class ControladorActividades implements ActionListener {
         } else {
             vistaActividad.dispose();
         }
-
+        ReproductorSonido.reproducir("capitulo_completado.mp3");
         JOptionPane.showMessageDialog(
                 vistaMenu,
                 "¡Terminaste las preguntas del capítulo "
