@@ -23,15 +23,22 @@ public class GUI_Historia extends javax.swing.JFrame {
     
     public void addHistoria(ActionListener listener){
         
-        btnVolverMenu.setActionCommand("VOLVER MENU");
-        btnIniciarPreguntas.setActionCommand("INICIAR PREGUNTAS");
-        btnAnterior.setActionCommand("ANTERIOR");
+        btnVolverMenu.setActionCommand("VOLVER");
+        btnIniciarPreguntas.setActionCommand("PREGUNTAS");
         btnSiguiente.setActionCommand("SIGUIENTE");
+        btnAnterior.setActionCommand("ANTERIOR");
         
         btnVolverMenu.addActionListener(listener);
         btnIniciarPreguntas.addActionListener(listener);
-        btnAnterior.addActionListener(listener);
         btnSiguiente.addActionListener(listener);
+        btnAnterior.addActionListener(listener);
+    }
+    
+    // Habilita los botones
+    public void habilitarOpciones(boolean habilitar) {
+
+        btnSiguiente.setEnabled(habilitar);
+        
     }
     
     //PARA MOSTRAR LA INFORMACION DED LA HISTORIA
@@ -44,9 +51,9 @@ public class GUI_Historia extends javax.swing.JFrame {
     
      //PARA FUNCIONABILIDAD DE LOS BOTONES
     public void habilitarBotones(boolean anterior, boolean siguiente, boolean responder) {
-        btnAnterior.setEnabled(anterior);
+        btnSiguiente.setEnabled(anterior);
         btnIniciarPreguntas.setEnabled(siguiente);
-        btnSiguiente.setEnabled(siguiente);
+        btnAnterior.setEnabled(siguiente);
         btnVolverMenu.setEnabled(siguiente);
     }
     
@@ -64,8 +71,8 @@ public class GUI_Historia extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
-        btnSiguiente = new javax.swing.JButton();
         btnAnterior = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
         btnIniciarPreguntas = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -76,12 +83,13 @@ public class GUI_Historia extends javax.swing.JFrame {
 
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnAnteriorPagina.png"))); // NOI18N
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 380, -1, -1));
-
-        btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnSiguientePagina.png"))); // NOI18N
+        btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnAnteriorPagina.png"))); // NOI18N
         btnAnterior.setContentAreaFilled(false);
-        pnlBack.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 380, -1, -1));
+        pnlBack.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 380, -1, -1));
+
+        btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnSiguientePagina.png"))); // NOI18N
+        btnSiguiente.setContentAreaFilled(false);
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 380, -1, -1));
 
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverMenu.png"))); // NOI18N
         btnVolverMenu.setContentAreaFilled(false);
@@ -95,7 +103,7 @@ public class GUI_Historia extends javax.swing.JFrame {
         txtContenido.setRows(5);
         jScrollPane1.setViewportView(txtContenido);
 
-        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 100, 380, 210));
+        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 100, 180, 260));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoHistoria.png"))); // NOI18N
         pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 540));

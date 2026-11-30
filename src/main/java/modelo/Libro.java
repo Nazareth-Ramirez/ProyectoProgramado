@@ -24,7 +24,7 @@ public class Libro {
 
     public void mostrarHistoria() {
 
-        paginas.add(new PaginaInformativa("Introducción",
+        paginas.add(new PaginaInformativa(
                 "En lo más alto de las nubes"
                 + "\nvive Mamá Arcoíris, una gata mágica"
                 + "\ncuyo pelaje lleva en su pelaje"
@@ -33,10 +33,10 @@ public class Libro {
                 + "\nToronja, Limón y Uva."
                 + "\nJunto a ellos, salta de nube en"
                 + "\nnube formando arcoíris por todo"
-                + "\nel cielo",
+                + "\nel cielo", "Introducción",
                 1));
 
-        paginas.add(new PaginaInformativa("Introducción",
+        paginas.add(new PaginaInformativa(
                 "Mientras juegan, Mamá Arcoíris les "
                 + "\nenseña sobre los colores en "
                 + "\nsus pelajes. Como cada uno lleva"
@@ -44,9 +44,9 @@ public class Libro {
                 + "\n\nLes dice que el rojo, el amarillo "
                 + "\ny el azul son los primarios que "
                 + "\nal unirse, forman los secundarios "
-                + "\nnaranja, verde y morado.", 2));
+                + "\nnaranja, verde y morado.","Introducción", 2));
 
-        paginas.add(new PaginaInformativa("Introducción",
+        paginas.add(new PaginaInformativa(
                 "También les habla de cómo los"
                 + "\ncolores que recuerdan al sol, al"
                 + "\nfuego y a la alegría como el rojo, "
@@ -55,44 +55,43 @@ public class Libro {
                 + "\nque los que recuerdan al agua, "
                 + "\nal bosque y a la calma, como el "
                 + "\nverde, el azul y el morado se los"
-                + "\nllama colores fríos", 3));
+                + "\nllama colores fríos","Introducción", 3));
 
-        paginas.add(new PaginaInformativa("Introducción",
+        paginas.add(new PaginaInformativa(
                 "Una tarde, un viento travieso "
                 + "\ndispersó a sus tres hijitos por "
                 + "\nlos jardines de la Tierra. "
                 + "\nMuy preocupada, Mamá Arcoíris "
                 + "\nbajó por un rayo de luz para "
-                + "\nrescatarlos", 4));
+                + "\nrescatarlos","Introducción", 4));
 
-        paginas.add(new PaginaInformativa("Capítulo 1: "
-                + "\nEl rastro cálido de Toronja",
+        paginas.add(new PaginaInformativa(
                 "En un huerto soleado lleno de"
                 + "\n fresas y mandarinas encontró a"
                 + "\nToronja"
                 + "\n\nSu pelaje ROJO y NARANJA  "
-                + "\nbrillaba como el atardecer. ", 5));
+                + "\nbrillaba como el atardecer. ", "Capítulo 1: "
+                + "\nEl rastro cálido de Toronja", 5));
 
-        paginas.add(new PaginaInformativa("Capítulo 1: "
-                + "\nEl rastro cálido de Toronja",
+        paginas.add(new PaginaInformativa(
                 "Mamá Arcoíris lo llamó desde "
-                + "lejos, y agarró una mandarina "
-                + "para recordarle que el precioso"
-                + " color del fruto era el mismo "
-                + "que había en su pelaje. "
-                + "También le indicó que el rojo de"
-                + " las fresas y el amarillo del "
-                + "sol formaban este color", 6));
+                + "\nlejos, y agarró una mandarina "
+                + "\npara recordarle que el precioso"
+                + "\ncolor del fruto era el mismo "
+                + "\nque había en su pelaje. "
+                + "\nTambién le indicó que el rojo de"
+                + "\nlas fresas y el amarillo del "
+                + "\nsol formaban este color","Capítulo 1: "
+                + "\nEl rastro cálido de Toronja", 6));
 
-        paginas.add(new PaginaInformativa("Capítulo 1: "
-                + "\nEl rastro cálido de Toronja",
+        paginas.add(new PaginaInformativa(
                 "¡Toronja feliz de aprender algo "
-                + "nuevo subió al lomo de mamá"
+                + "\nnuevo subió al lomo de mamá"
                 + "\nArcoiris para buscar a sus "
-                + "\nhermanos!", 7));
+                + "\nhermanos!", "Capítulo 1: "
+                + "\nEl rastro cálido de Toronja", 7));
 
-        paginas.add(new PaginaInformativa("Capítulo 2: "
-                + "\nLa travesura de Limón",
+        paginas.add(new PaginaInformativa(
                 "Junto a Toronja, Mamá Arcoíris "
                 + "\nllegó a un prado lleno de"
                 + "\ngirasoles y árboles frondosos."
@@ -100,49 +99,54 @@ public class Libro {
                 + "\nun limonero escuchó un dulce"
                 + "\nmaullido: ¡era LIMÓN!"
                 + "\n\nSu pelaje amarillo y verde "
-                + "\nse confundía con el pasto fresco.", 8));
+                + "\nse confundía con el pasto fresco.", "Capítulo 2: "
+                + "\nLa travesura de Limón", 8));
 
-        paginas.add(new PaginaInformativa("Capítulo 2: "
-                + "\nLa travesura de Limón",
+        paginas.add(new PaginaInformativa(
                 "Mamá Arcoíris lo abrazó feliz"
-                + "y le explicó que su pelaje verde "
-                + "como el pasto es un color "
-                + "secundario que nace de la "
-                + "combinación del amarillo de "
-                + "los girasoles y el azul que hay"
-                + " en el cielo", 9));
+                + "\ny le explicó que su pelaje verde "
+                + "\ncomo el pasto es un color "
+                + "\nsecundario que nace de la "
+                + "\ncombinación del amarillo de "
+                + "\n los girasoles y el azul que hay"
+                + "\nen el cielo", "Capítulo 2: "
+                + "\nLa travesura de Limón", 9));
 
-        paginas.add(new PaginaInformativa("Capítulo 2: "
-                + "\nLa travesura de Limón",
+        paginas.add(new PaginaInformativa(
                 "Limón encantado, se llevó un "
                 + "\ngirasol para acompañarlos y "
-                + "\ncontinuar con la búsqueda", 10));
+                + "\ncontinuar con la búsqueda", "Capítulo 2: "
+                + "\nLa travesura de Limón", 10));
 
-        paginas.add(new PaginaInformativa("Capítulo 3: "
-                + "\nEl sueño nocturno de Uva",
+        paginas.add(new PaginaInformativa(
                 "Al caer la tarde, junto a un lago"
                 + "\ntranquilo y un jardín de lavandas,"
                 + "\nMamá Arcoíris encontró al más "
                 + "\npequeño acurrucado mirando las "
                 + "\nestrellas. "
                 + "\n\nSu pelaje azul y morado"
-                + "\nbrillaba bajo la luna.", 11));
+                + "\nbrillaba bajo la luna.", "Capítulo 3: "
+                + "\nEl sueño nocturno de Uva", 11));
 
-        paginas.add(new PaginaInformativa("Capítulo 3: "
-                + "\nEl sueño nocturno de Uva",
+        paginas.add(new PaginaInformativa(
                 "Sus hermanitos saltaron contentos"
                 + "\nde verlo, y mientras Uva "
                 + "\ntomaba una flor de recuerdo, "
                 + "\nsu madre le decía que el color"
                 + "\nmorado de la lavanda surge de la"
-                + "\ncombinación del azul y el rojo", 12));
+                + "\ncombinación del azul y el rojo", "Capítulo 3: "
+                + "\nEl sueño nocturno de Uva", 12));
 
-        paginas.add(new PaginaInformativa("Capítulo 3: "
-                + "\nEl sueño nocturno de Uva",
+        paginas.add(new PaginaInformativa(
                 "Con sus tres hijos reunidos, "
                 + "\nvolvieron juntos a las nubes"
-                + "\na formar el gran Miau-rcoiris", 13));
+                + "\na formar el gran Miau-rcoiris", "Capítulo 3: "
+                + "\nEl sueño nocturno de Uva", 13));
 
+    }
+    
+    public PaginaInformativa obtenerCap(int indice){
+        return (PaginaInformativa)paginas.get(indice); // ArrayList y polimorfismo
     }
 
     public void cargarActividades() {

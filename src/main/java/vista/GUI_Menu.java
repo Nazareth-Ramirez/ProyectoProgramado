@@ -23,11 +23,13 @@ public class GUI_Menu extends javax.swing.JFrame {
     public void addMenuListener(ActionListener listener){
         btnHistoria.setActionCommand("HISTORIA");
         btnActividades.setActionCommand("ACTIVIDADES");
-        btnVolverPortada.setActionCommand("VOLVER PORTADA");
+        btnVolverPortada.setActionCommand("VOLVERPORTADA");
+        btnResultados.setActionCommand("RESULTADOS");
         
         btnHistoria.addActionListener(listener);
         btnActividades.addActionListener(listener);
         btnVolverPortada.addActionListener(listener);
+        btnResultados.addActionListener(listener);
         
     }
 
@@ -46,6 +48,7 @@ public class GUI_Menu extends javax.swing.JFrame {
         lblHistoria = new javax.swing.JLabel();
         btnHistoria = new javax.swing.JButton();
         btnActividades = new javax.swing.JButton();
+        btnResultados = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -54,7 +57,7 @@ public class GUI_Menu extends javax.swing.JFrame {
 
         btnVolverPortada.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverPortada.png"))); // NOI18N
         btnVolverPortada.setContentAreaFilled(false);
-        pnlBack.add(btnVolverPortada, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 490, -1, -1));
+        pnlBack.add(btnVolverPortada, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 490, -1, -1));
 
         lblActividadPreguntas.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
         lblActividadPreguntas.setForeground(new java.awt.Color(255, 102, 102));
@@ -74,6 +77,13 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnActividades.setContentAreaFilled(false);
         btnActividades.addActionListener(this::btnActividadesActionPerformed);
         pnlBack.add(btnActividades, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 80, 400, 250));
+
+        btnResultados.setBackground(new java.awt.Color(0, 0, 0));
+        btnResultados.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnResultados.setForeground(new java.awt.Color(255, 255, 255));
+        btnResultados.setText("Resultados");
+        btnResultados.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        pnlBack.add(btnResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 493, 120, 30));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoMenuPreguntas.png"))); // NOI18N
         pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(-2, -4, 960, 540));
@@ -104,6 +114,7 @@ public class GUI_Menu extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActividades;
     private javax.swing.JButton btnHistoria;
+    private javax.swing.JButton btnResultados;
     private javax.swing.JButton btnVolverPortada;
     private javax.swing.JLabel lblActividadPreguntas;
     private javax.swing.JLabel lblFondo;

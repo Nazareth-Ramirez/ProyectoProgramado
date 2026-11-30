@@ -26,12 +26,24 @@ public class GUI_Capitulo1Preguntas extends javax.swing.JFrame {
         btnOpcion1.setActionCommand("OPCION1");
         btnOpcion2.setActionCommand("OPCION2");
         btnOpcion3.setActionCommand("OPCION3");
+        btnSiguiente.setActionCommand("SIGUIENTE1");
         
         btnVolverMenu.addActionListener(listener);
         btnOpcion1.addActionListener(listener);
         btnOpcion2.addActionListener(listener);
         btnOpcion3.addActionListener(listener);
+        btnSiguiente.addActionListener(listener);
     }
+    
+    // Habilita los botones
+    public void habilitarOpciones(boolean habilitar) {
+
+        btnOpcion1.setEnabled(habilitar);
+        btnOpcion2.setEnabled(habilitar);
+        btnOpcion3.setEnabled(habilitar);
+        
+    }
+    
     
     public void mostrarPregunta(String texto, String[] opciones, int n, int m){
         
@@ -57,6 +69,7 @@ public class GUI_Capitulo1Preguntas extends javax.swing.JFrame {
         btnOpcion1 = new javax.swing.JButton();
         btnOpcion2 = new javax.swing.JButton();
         btnOpcion3 = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtPregunta = new javax.swing.JTextArea();
         lblFondo = new javax.swing.JLabel();
@@ -92,6 +105,13 @@ public class GUI_Capitulo1Preguntas extends javax.swing.JFrame {
         btnOpcion3.setText("jButton3");
         pnlBack.add(btnOpcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 300, 230, 130));
 
+        btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
+        btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
+        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 500, 100, 30));
+
         txtPregunta.setColumns(20);
         txtPregunta.setRows(5);
         jScrollPane1.setViewportView(txtPregunta);
@@ -125,6 +145,7 @@ public class GUI_Capitulo1Preguntas extends javax.swing.JFrame {
     private javax.swing.JButton btnOpcion1;
     private javax.swing.JButton btnOpcion2;
     private javax.swing.JButton btnOpcion3;
+    private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblFondo;

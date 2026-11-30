@@ -17,6 +17,11 @@ public abstract class PaginaActividad extends Pagina implements Evaluable {
         this.enunciado = enunciado;
     }
     
+    
+    public String getEnunciado() {
+        return enunciado;
+    }
+    
     public abstract String getTipo();
     
     @Override

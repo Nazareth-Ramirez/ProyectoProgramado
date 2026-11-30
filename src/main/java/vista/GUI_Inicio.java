@@ -22,7 +22,7 @@ public class GUI_Inicio extends javax.swing.JFrame {
     
     public void addInicio(ActionListener listener){
         
-        btnIniciar.setActionCommand("INICAR");
+        btnIniciar.setActionCommand("INICIAR");
         btnSalir.setActionCommand("SALIR");
         
         btnIniciar.addActionListener(listener);

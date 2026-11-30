@@ -140,11 +140,11 @@ public class GUI_Capitulo2Arrastrar extends javax.swing.JFrame {
      * Creates new form PanelArrastrar
      */
     
-    public PanelArrastrar() {//VER COMO FUNCIONA BIEN 
-        initComponents();
-        posicionOrigi = lblOp1.getLocation();
-        configurarArrastre();
-    }
+//    public PanelArrastrar() {//VER COMO FUNCIONA BIEN 
+//        initComponents();
+//        posicionOrigi = lblOp1.getLocation();
+//        configurarArrastre();
+//    }
 
     public void mostrarElemento(String elemento) {
 
@@ -205,14 +205,14 @@ public class GUI_Capitulo2Arrastrar extends javax.swing.JFrame {
 
                 // Convertimos las coordenadas del JLabel
                 // a coordenadas del JPanel.
-                Point punto = SwingUtilities.convertPoint(lblOp1,e.getPoint(),PanelArrastra.this);//EN PROCESO
-
-                int x = punto.x - puntoPulsado.x;
-                int y = punto.y - puntoPulsado.y;
-
-                // Movemos solamente el elemento.
-                lblOp1.setLocation(x, y);
-                repaint();
+//                Point punto = SwingUtilities.convertPoint(lblOp1,e.getPoint(),PanelArrastra.this);//EN PROCESO
+//
+//                int x = punto.x - puntoPulsado.x;
+//                int y = punto.y - puntoPulsado.y;
+//
+//                // Movemos solamente el elemento.
+//                lblOp1.setLocation(x, y);
+//                repaint();
             }
 
             @Override
@@ -264,8 +264,8 @@ public class GUI_Capitulo2Arrastrar extends javax.swing.JFrame {
                 // Notificamos al controlador.
                 if (listenerArrastre != null) {
 
-                    listenerArrastre.actionPerformed(
-                            new ActionEvent(PanelArrastrar.this,ActionEvent.ACTION_PERFORMED,"arrastrar"));
+//                    listenerArrastre.actionPerformed(
+//                            new ActionEvent(PanelArrastrar.this,ActionEvent.ACTION_PERFORMED,"arrastrar"));
                 }
             }
         };
