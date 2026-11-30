@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
 /**
@@ -24,6 +25,13 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
      */
     public GUI_ActividadArrastrar() {
         initComponents();
+        posicionOrigi = lblOp1.getLocation();
+        posicionOrigi = lblOp2.getLocation();
+        posicionOrigi = lblOp3.getLocation();
+        posicionOrigi = lblOp4.getLocation();
+        configurarArrastre();
+        
+        
     }
     
     public void btnCapitulo2Multi(ActionListener listener){
@@ -44,12 +52,12 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
         pnlBack = new javax.swing.JPanel();
         btnVolverMenu = new javax.swing.JButton();
         lblCapitulo2 = new javax.swing.JLabel();
+        lblFrios = new javax.swing.JLabel();
+        lblCalidos = new javax.swing.JLabel();
         lblOp1 = new javax.swing.JLabel();
         lblOp2 = new javax.swing.JLabel();
         lblOp3 = new javax.swing.JLabel();
-        lblPar1 = new javax.swing.JLabel();
-        lblPar2 = new javax.swing.JLabel();
-        lblPar3 = new javax.swing.JLabel();
+        lblOp4 = new javax.swing.JLabel();
         lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -66,29 +74,31 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
         lblCapitulo2.setText("CAPITULO 3");
         pnlBack.add(lblCapitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 0, -1, -1));
 
+        lblFrios.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
+        lblFrios.setForeground(new java.awt.Color(255, 255, 255));
+        lblFrios.setText("FRIOS");
+        pnlBack.add(lblFrios, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 110, -1, 20));
+
+        lblCalidos.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
+        lblCalidos.setForeground(new java.awt.Color(255, 255, 255));
+        lblCalidos.setText("CALIDOS");
+        pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 110, -1, -1));
+
         lblOp1.setForeground(new java.awt.Color(255, 255, 255));
         lblOp1.setText("jLabel1");
-        pnlBack.add(lblOp1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 130, -1, -1));
+        pnlBack.add(lblOp1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 360, -1, -1));
 
         lblOp2.setForeground(new java.awt.Color(255, 255, 255));
-        lblOp2.setText("jLabel2");
-        pnlBack.add(lblOp2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 240, -1, -1));
+        lblOp2.setText("jLabel3");
+        pnlBack.add(lblOp2, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 360, -1, -1));
 
         lblOp3.setForeground(new java.awt.Color(255, 255, 255));
-        lblOp3.setText("jLabel1");
-        pnlBack.add(lblOp3, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 360, -1, -1));
+        lblOp3.setText("jLabel2");
+        pnlBack.add(lblOp3, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 360, -1, -1));
 
-        lblPar1.setForeground(new java.awt.Color(255, 255, 255));
-        lblPar1.setText("jLabel3");
-        pnlBack.add(lblPar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 120, -1, -1));
-
-        lblPar2.setForeground(new java.awt.Color(255, 255, 255));
-        lblPar2.setText("jLabel2");
-        pnlBack.add(lblPar2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 240, -1, -1));
-
-        lblPar3.setForeground(new java.awt.Color(255, 255, 255));
-        lblPar3.setText("jLabel3");
-        pnlBack.add(lblPar3, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 360, -1, -1));
+        lblOp4.setForeground(new java.awt.Color(255, 255, 255));
+        lblOp4.setText("jLabel3");
+        pnlBack.add(lblOp4, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 360, -1, -1));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoMenuPreguntas.png"))); // NOI18N
         lblFondo.setText("jLabel1");
@@ -135,32 +145,37 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
 
 // Comunicación con el controlador.
     private ActionListener listenerArrastre;
+    
+    //AYUDA
+    private JLabel arrastrar;
 
     /**
      * Creates new form PanelArrastrar
      */
     
-//    public PanelArrastrar() {//VER COMO FUNCIONA BIEN 
-//        initComponents();
-//        posicionOrigi = lblOp1.getLocation();
-//        configurarArrastre();
-//    }
-
+   
     public void mostrarElemento(String elemento) {
 
         this.elemento = elemento;
 
         lblOp1.setText(elemento);
+        lblOp2.setText(elemento);
+        lblOp3.setText(elemento);
+        lblOp4.setText(elemento);
 
         // Restauramos la posición inicial.
         lblOp1.setLocation(posicionOrigi);
-
+        lblOp2.setLocation(posicionOrigi);
+        lblOp3.setLocation(posicionOrigi);
+        lblOp4.setLocation(posicionOrigi);
+        
         // Permitimos una nueva respuesta.
         respuesta = "";
         arrastrarHabili = true;
 
         repaint();
     }
+    
 
     public void addArrastreListener(ActionListener listener) {
         this.listenerArrastre = listener;
@@ -194,9 +209,13 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
 
                 // Guardamos el punto donde se presionó.
                 puntoPulsado = e.getPoint();
+                //DEVULEVE CON COMPONENTE QUE TOCO
+                arrastrar = (JLabel)e.getSource();
             }
 
+            
             @Override
+            
             public void mouseDragged(MouseEvent e) {
 
                 if (!arrastrarHabili|| puntoPulsado == null) {
@@ -205,15 +224,18 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
 
                 // Convertimos las coordenadas del JLabel
                 // a coordenadas del JPanel.
-//                Point punto = SwingUtilities.convertPoint(lblOp1,e.getPoint(),PanelArrastra.this);//EN PROCESO
-//
-//                int x = punto.x - puntoPulsado.x;
-//                int y = punto.y - puntoPulsado.y;
-//
-//                // Movemos solamente el elemento.
-//                lblOp1.setLocation(x, y);
-//                repaint();
+                Point punto = SwingUtilities.convertPoint(arrastrar,e.getPoint(),GUI_ActividadArrastrar.this);//EN PROCESO
+
+                int x = punto.x - puntoPulsado.x;
+                int y = punto.y - puntoPulsado.y;
+
+                // Movemos solamente el 1.
+                arrastrar.setLocation(x, y);
+                repaint();
+                
             }
+            
+            
 
             @Override
             public void mouseReleased(MouseEvent e) {
@@ -222,10 +244,13 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
                         || puntoPulsado == null) {
                     return;
                 }
-
+                
+                
+                
                 // Obtenemos el área actual del elemento.
-                Rectangle areaElemento
-                        = lblOp1.getBounds();
+                Rectangle areaElemento = arrastrar.getBounds();
+                        
+                       
 
                 // Calculamos el centro del JLabel.
                 int centroX = areaElemento.x + areaElemento.width / 2;
@@ -237,13 +262,13 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
                 String destino = null;
 
                 // Detectamos dónde se soltó el elemento.
-                if (lblPar1.getBounds().contains(centro)) {
+                if (lblFrios.getBounds().contains(centro)) {
 
-                    destino = "Par1";
+                    destino = "Frio";
 
-                } else if (lblPar2.getBounds().contains(centro) || lblPar3.getBounds().contains(centro)) {
+                } else if (lblCalidos.getBounds().contains(centro)) {
 
-                    destino = "Par 2 o 3";
+                    destino = "Calidos";
                 }
 
                 puntoPulsado = null;
@@ -251,6 +276,9 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
                 // Si no cayó en un destino, puede reintentar.
                 if (destino == null) {
                     lblOp1.setLocation(posicionOrigi);
+                    lblOp2.setLocation(posicionOrigi);
+                    lblOp3.setLocation(posicionOrigi);
+                    lblOp4.setLocation(posicionOrigi);
                     repaint();
                     return;
                 }
@@ -272,19 +300,27 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
 
         // Registramos los eventos en el JLabel.
         lblOp1.addMouseListener(mouse);
+        lblOp2.addMouseListener(mouse);
+        lblOp3.addMouseListener(mouse);
+        lblOp4.addMouseListener(mouse);
+        
         lblOp1.addMouseMotionListener(mouse);
+        lblOp2.addMouseMotionListener(mouse);
+        lblOp3.addMouseMotionListener(mouse);
+        lblOp4.addMouseMotionListener(mouse);
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnVolverMenu;
+    private javax.swing.JLabel lblCalidos;
     private javax.swing.JLabel lblCapitulo2;
     private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblFrios;
     private javax.swing.JLabel lblOp1;
     private javax.swing.JLabel lblOp2;
     private javax.swing.JLabel lblOp3;
-    private javax.swing.JLabel lblPar1;
-    private javax.swing.JLabel lblPar2;
-    private javax.swing.JLabel lblPar3;
+    private javax.swing.JLabel lblOp4;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
 }
