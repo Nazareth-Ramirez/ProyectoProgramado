@@ -34,12 +34,6 @@ public class GUI_Historia extends javax.swing.JFrame {
         btnAnterior.addActionListener(listener);
     }
     
-    // Habilita los botones
-    public void habilitarOpciones(boolean habilitar) {
-
-        btnSiguiente.setEnabled(habilitar);
-        
-    }
     
     //PARA MOSTRAR LA INFORMACION DED LA HISTORIA
     public void mostraInfo(String texto){
@@ -51,10 +45,10 @@ public class GUI_Historia extends javax.swing.JFrame {
     
      //PARA FUNCIONABILIDAD DE LOS BOTONES
     public void habilitarBotones(boolean anterior, boolean siguiente, boolean responder) {
-        btnSiguiente.setEnabled(anterior);
-        btnIniciarPreguntas.setEnabled(siguiente);
-        btnAnterior.setEnabled(siguiente);
-        btnVolverMenu.setEnabled(siguiente);
+        btnSiguiente.setEnabled(siguiente);
+        btnIniciarPreguntas.setEnabled(responder);
+        btnAnterior.setEnabled(anterior);
+        btnVolverMenu.setEnabled(true);
     }
     
     

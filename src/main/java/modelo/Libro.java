@@ -15,6 +15,7 @@ public class Libro {
     private ArrayList<Pagina> paginas = new ArrayList<>();
     private PaginaActividad[][] preguntas = new PaginaActividad[3][5];
     private int[][] historial = new int[3][15];
+    private ArrayList<String> resultados = new ArrayList<>();
     private int intentos = 0;
 
     public Libro() {
@@ -179,6 +180,14 @@ public class Libro {
 
     public PaginaActividad obtenerPregunta(int tipo, int numero) {
         return preguntas[tipo][numero];
+    }
+
+    public void guardarResultado(String resultado) {
+        resultados.add(resultado);
+    }
+
+    public ArrayList<String> obtenerResultados() {
+        return resultados;
     }
 
 }

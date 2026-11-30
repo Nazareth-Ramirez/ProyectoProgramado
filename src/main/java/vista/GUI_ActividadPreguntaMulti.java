@@ -10,13 +10,13 @@ import java.awt.event.ActionListener;
  *
  * @author yaris
  */
-public class GUI_Capitulo1Preguntas extends javax.swing.JFrame {
+public class GUI_ActividadPreguntaMulti extends javax.swing.JFrame {
     
 
     /**
      * Creates new form GUI_Pagina1
      */
-    public GUI_Capitulo1Preguntas() {
+    public GUI_ActividadPreguntaMulti() {
         initComponents();
     }
     
@@ -26,7 +26,7 @@ public class GUI_Capitulo1Preguntas extends javax.swing.JFrame {
         btnOpcion1.setActionCommand("OPCION1");
         btnOpcion2.setActionCommand("OPCION2");
         btnOpcion3.setActionCommand("OPCION3");
-        btnSiguiente.setActionCommand("SIGUIENTE1");
+        btnSiguiente.setActionCommand("SIGUIENTE");
         
         btnVolverMenu.addActionListener(listener);
         btnOpcion1.addActionListener(listener);

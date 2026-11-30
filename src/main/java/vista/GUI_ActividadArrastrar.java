@@ -16,13 +16,13 @@ import javax.swing.SwingUtilities;
  *
  * @author yaris
  */
-public class GUI_Capitulo2Arrastrar extends javax.swing.JFrame {
+public class GUI_ActividadArrastrar extends javax.swing.JFrame {
     
 
     /**
      * Creates new form GUI_Pagina2
      */
-    public GUI_Capitulo2Arrastrar() {
+    public GUI_ActividadArrastrar() {
         initComponents();
     }
     

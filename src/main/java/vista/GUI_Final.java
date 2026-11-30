@@ -4,6 +4,8 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author yaris
@@ -28,16 +30,32 @@ public class GUI_Final extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        btnSiguiente = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
+        btnOtroIntento = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
+        btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
+        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 500, 100, 30));
+
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverMenu.png"))); // NOI18N
         btnVolverMenu.setContentAreaFilled(false);
         jPanel1.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
+
+        btnOtroIntento.setBackground(new java.awt.Color(0, 0, 0));
+        btnOtroIntento.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
+        btnOtroIntento.setForeground(new java.awt.Color(255, 255, 255));
+        btnOtroIntento.setText("Volver a intentar");
+        btnOtroIntento.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(btnOtroIntento, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 500, 160, 30));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoMenuPreguntas.png"))); // NOI18N
         jPanel1.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
@@ -60,8 +78,20 @@ public class GUI_Final extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     
+    public void addFinalListener(ActionListener listener){
+        btnSiguiente.setActionCommand("SIGUIENTE");
+        btnVolverMenu.setActionCommand("VOLVERMENU");
+//        btnResultados.setActionCommand("RESULTADOS");
+        
+//        btnActividades.addActionListener(listener);
+        btnSiguiente.addActionListener(listener);
+        btnVolverMenu.addActionListener(listener);
+        
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnOtroIntento;
+    private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblFondo;

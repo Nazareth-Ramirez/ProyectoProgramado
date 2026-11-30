@@ -7,7 +7,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import modelo.Libro;
-import vista.GUI_Capitulo1Preguntas;
+import vista.GUI_ActividadPreguntaMulti;
 import vista.GUI_Historia;
 import vista.GUI_Inicio;
 import vista.GUI_Menu;

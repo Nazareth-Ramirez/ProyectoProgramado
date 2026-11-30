@@ -36,4 +36,8 @@ public class Progreso {
     public int obtenerErrores() {
         return historial.size() - obtenerAciertos();
     }
+    
+    public int obtenerRespondidas() {
+        return historial.size();
+    }
 }

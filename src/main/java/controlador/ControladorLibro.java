@@ -7,6 +7,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import modelo.Libro;
+import modelo.Progreso;
 import vista.GUI_Inicio;
 import vista.GUI_Menu;
 
@@ -16,71 +17,66 @@ import vista.GUI_Menu;
  */
 public class ControladorLibro implements ActionListener {
     
-   // Vistas principales
-    private GUI_Menu vistaMenu;
+   private GUI_Menu vistaMenu;
     private GUI_Inicio vistaInicio;
-
-    // Modelo
     private Libro modelo;
-
-    // Otros controladores
-    private ControladorCaps controladorCaps;
-    private ControladorActividades controladorActivi;
+    private Progreso progreso;
 
     public ControladorLibro(GUI_Menu vistaMenu, GUI_Inicio vistaInicio) {
-
-        modelo = new Libro();
-        controladorCaps = new ControladorCaps( vistaMenu ,modelo);
         this.vistaMenu = vistaMenu;
         this.vistaInicio = vistaInicio;
-
-//        controladorCaps = new ControladorCaps();
-//        controladorActivi = new ControladorActivi(|);
+        modelo = new Libro();
+        progreso = new Progreso();
 
         vistaMenu.addMenuListener(this);
     }
-    
-    
-    
 
     @Override
     public void actionPerformed(ActionEvent e) {
         String op = e.getActionCommand();
-        
-        switch(op){
-            
-            //BOTONES MENU
+
+        switch (op) {
             case "HISTORIA":
-                controladorCaps.abrirCap1();
+               abrirCap();
                 break;
+
             case "ACTIVIDADES":
-                controladorActivi.preguntasCap1();
+               abrirActivi();
                 break;
+
             case "RESULTADOS":
-                
+               resultados();
                 break;
+
             case "VOLVERPORTADA":
                 volverPortada();
                 break;
-                
-           
         }
-        
     }
-    
-    
-    
+
     private void volverPortada() {
-        if (vistaMenu != null) {
-            vistaMenu.dispose();
-            
-        }
-        if (vistaInicio != null) {
-            vistaInicio.setLocationRelativeTo(null);
-            vistaInicio.setVisible(true);
-        }
-        
+        vistaMenu.dispose();
+        vistaInicio.setLocationRelativeTo(null);
+        vistaInicio.setVisible(true);
+    }
+    
+    public void abrirCap() {
+        ControladorCaps historia = new ControladorCaps(vistaMenu, modelo, progreso, 0);
+        historia.abrirCapitulo();
+        vistaMenu.setVisible(false);
     }
     
     
+    public void abrirActivi() {
+        ControladorActividades actividades = new ControladorActividades(vistaMenu, modelo, progreso, 0);
+        actividades.abrirActividad();
+        vistaMenu.setVisible(false);
+    }
+
+    
+    public void resultados() {
+        ControladorResultados resultados = new ControladorResultados(vistaMenu, modelo, progreso);
+        resultados.abrirResultados();
+        vistaMenu.setVisible(false);
+    }
 }

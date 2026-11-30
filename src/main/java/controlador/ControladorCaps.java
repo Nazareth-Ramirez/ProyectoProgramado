@@ -6,6 +6,7 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
 import modelo.Libro;
 import modelo.Progreso;
 import vista.GUI_Historia;
@@ -17,38 +18,30 @@ import vista.GUI_Menu;
  */
 public class ControladorCaps implements ActionListener {
 
-    //Vistas
+    
     private GUI_Menu vistaMenu;
-    private Progreso progreso = new Progreso();
-
-    private GUI_Historia vistaCap1;
-    private ControladorActividades actividades;
-    
-
-    private int paginaActual = 0;
-    private int inicioCap1 = 0;
-    private int finCap1 = 6;
-    
-    
-    //Modelo
+    private GUI_Historia vistaCapitulo;
     private Libro modelo;
+    private Progreso progreso;
 
-    public ControladorCaps(GUI_Menu vistaMenu,  Libro modelo) {
+    private int paginaActual;
+    private int inicioCap;
+    private int finCap;
+    private int numeroCapitulo;
+
+    public ControladorCaps(GUI_Menu vistaMenu, Libro modelo, Progreso progreso, int numeroCapitulo) {
         this.vistaMenu = vistaMenu;
-        this.vistaCap1 = new GUI_Historia();
-        this.actividades = actividades;
         this.modelo = modelo;
-        
-        vistaCap1.addHistoria(this);
+        this.progreso = progreso;
+        this.numeroCapitulo = numeroCapitulo;
+        vistaCapitulo = new GUI_Historia();
+
+        establecerPaginas();
+
+        paginaActual = inicioCap;
+        vistaCapitulo.addHistoria(this);
     }
     
-    
-    
-
-    
-    
-    
-
     @Override
     public void actionPerformed(ActionEvent e) {
 
@@ -58,69 +51,84 @@ public class ControladorCaps implements ActionListener {
 
             //COMANDOS CAP1
             case "SIGUIENTE":
-                siguienteCap1();
+                siguientePagina();
                 break;
             case "ANTERIOR":
-                anteriorCap1();
+                anteriorPagina();
                 break;
             case "VOLVER":
                 volverMenu();
                 break;
             case "PREGUNTAS":
-                actividades.preguntasCap1();
+                abrirPreguntas();
                 break;
 
             //COMANDOS CAP2
             //COMANDOS CAP3
         }
     }
-
-    private void volverMenu() {
-        if (vistaCap1 != null) {
-            vistaCap1.dispose();
-
-//            vistaActividad.dispose();
-//            resultados.dispose();
-        }
-        if (vistaMenu != null) {
-            vistaMenu.setLocationRelativeTo(null);
-            vistaMenu.setVisible(true);
+    
+    public void establecerPaginas() {
+        if (numeroCapitulo == 0) {
+            inicioCap = 0;
+            finCap = 6;
+        } else if (numeroCapitulo == 1) {
+            inicioCap = 7;
+            finCap = 9;
+        } else {
+            inicioCap = 10;
+            finCap = 12;
         }
     }
 
-      //CAPITULO UNO
-    
-    public void abrirCap1() {
-        if (vistaMenu != null) {
-            vistaMenu.dispose();
-        }
+    public void abrirCapitulo() {
         mostrarPagina();
-        vistaCap1.setLocationRelativeTo(null);
-        vistaCap1.setVisible(true);
+        vistaCapitulo.setLocationRelativeTo(null);
+        vistaCapitulo.setVisible(true);
     }
 
     public void mostrarPagina() {
-        vistaCap1.mostraInfo(
-                modelo.obtenerCap(paginaActual).mostrarContenido()
-        );
-    }
-    
-    public void siguienteCap1() {
+        String contenido = modelo.obtenerCap(paginaActual).mostrarContenido();
+        vistaCapitulo.mostraInfo(contenido);
 
-        if (paginaActual < finCap1) {
+        boolean hayAnterior = paginaActual > inicioCap;
+        boolean haySiguiente = paginaActual < finCap;
+        boolean puedeResponder = paginaActual == finCap;
+
+        vistaCapitulo.habilitarBotones(hayAnterior, haySiguiente, puedeResponder);
+    }
+
+    public void siguientePagina() {
+        if (paginaActual < finCap) {
             paginaActual++;
             mostrarPagina();
         }
-        if (paginaActual == finCap1){
-            vistaCap1.habilitarBotones(false, true, false);
-        }
     }
-    public void anteriorCap1() {
 
-        if (paginaActual > inicioCap1) {
+    public void anteriorPagina() {
+        if (paginaActual > inicioCap) {
             paginaActual--;
             mostrarPagina();
+        } else {
+            JOptionPane.showMessageDialog(vistaCapitulo, "Estás en la primera página del capítulo.");
         }
-
     }
+
+    public void abrirPreguntas() {
+        vistaCapitulo.dispose();
+        ControladorActividades actividades = new ControladorActividades(
+                vistaMenu, modelo, progreso, numeroCapitulo);
+        actividades.abrirActividad();
+        
+    }
+
+    public void volverMenu() {
+        vistaCapitulo.dispose();
+        vistaMenu.setLocationRelativeTo(null);
+        vistaMenu.setVisible(true);
+    }
+
+   
+    
+    
 }

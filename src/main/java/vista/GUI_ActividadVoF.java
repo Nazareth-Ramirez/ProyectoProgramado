@@ -10,13 +10,13 @@ import java.awt.event.ActionListener;
  *
  * @author yaris
  */
-public class GUI_Capitulo3VoF extends javax.swing.JFrame {
+public class GUI_ActividadVoF extends javax.swing.JFrame {
     
 
     /**
      * Creates new form GUI_Pagina3
      */
-    public GUI_Capitulo3VoF() {
+    public GUI_ActividadVoF() {
         initComponents();
     }
     
@@ -25,18 +25,25 @@ public class GUI_Capitulo3VoF extends javax.swing.JFrame {
         btnVolverMenu.setActionCommand("VOLVER MENU");
         btnOpcion1.setActionCommand("VERDADERO");
         btnOpcion2.setActionCommand("FALSO");
+        btnSiguiente.setActionCommand("SIGUIENTE");
         
         
         btnVolverMenu.addActionListener(listener);
         btnOpcion1.addActionListener(listener);
         btnOpcion2.addActionListener(listener);
+        btnSiguiente.addActionListener(listener);
     }
     
     //PENDIENTE VER LOS BOTONES DE V Y F
-    public void habilitarOpciones(boolean habilitar) {
+    public void habilitarOpciones(boolean habilitar, boolean siguiente) {
 
         btnOpcion1.setEnabled(habilitar);
         btnOpcion2.setEnabled(habilitar);
+        btnSiguiente.setEnabled(siguiente);
+    }
+
+    public void mostrarPregunta(String texto) {
+        txtPregunta.setText(texto);
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -52,6 +59,7 @@ public class GUI_Capitulo3VoF extends javax.swing.JFrame {
         btnOpcion1 = new javax.swing.JButton();
         btnOpcion2 = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtPregunta = new javax.swing.JTextArea();
         lblFondo = new javax.swing.JLabel();
@@ -80,6 +88,13 @@ public class GUI_Capitulo3VoF extends javax.swing.JFrame {
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverMenu.png"))); // NOI18N
         btnVolverMenu.setContentAreaFilled(false);
         pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
+
+        btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
+        btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
+        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 500, 100, 30));
 
         txtPregunta.setColumns(20);
         txtPregunta.setRows(5);
@@ -114,6 +129,7 @@ public class GUI_Capitulo3VoF extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnOpcion1;
     private javax.swing.JButton btnOpcion2;
+    private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lbLCapitulo3;
