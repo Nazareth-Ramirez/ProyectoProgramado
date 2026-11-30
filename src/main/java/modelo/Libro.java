@@ -45,7 +45,7 @@ public class Libro {
                 + "\n\nLes dice que el rojo, el amarillo "
                 + "\ny el azul son los primarios que "
                 + "\nal unirse, forman los secundarios "
-                + "\nnaranja, verde y morado.","Introducción", 2));
+                + "\nnaranja, verde y morado.", "Introducción", 2));
 
         paginas.add(new PaginaInformativa(
                 "También les habla de cómo los"
@@ -56,7 +56,7 @@ public class Libro {
                 + "\nque los que recuerdan al agua, "
                 + "\nal bosque y a la calma, como el "
                 + "\nverde, el azul y el morado se los"
-                + "\nllama colores fríos","Introducción", 3));
+                + "\nllama colores fríos", "Introducción", 3));
 
         paginas.add(new PaginaInformativa(
                 "Una tarde, un viento travieso "
@@ -64,14 +64,14 @@ public class Libro {
                 + "\nlos jardines de la Tierra. "
                 + "\nMuy preocupada, Mamá Arcoíris "
                 + "\nbajó por un rayo de luz para "
-                + "\nrescatarlos","Introducción", 4));
+                + "\nrescatarlos", "Introducción", 4));
 
         paginas.add(new PaginaInformativa(
                 "En un huerto soleado lleno de"
                 + "\n fresas y mandarinas encontró a"
                 + "\nToronja"
-                + "\n\nSu pelaje ROJO y NARANJA  "
-                + "\nbrillaba como el atardecer. ", "Capítulo 1: "
+                + "\n\nSu pelaje rojo y naranja"
+                + "\nbrillaba como el atardecer.", "Capítulo 1: "
                 + "\nEl rastro cálido de Toronja", 5));
 
         paginas.add(new PaginaInformativa(
@@ -82,7 +82,7 @@ public class Libro {
                 + "\nque había en su pelaje. "
                 + "\nTambién le indicó que el rojo de"
                 + "\nlas fresas y el amarillo del "
-                + "\nsol formaban este color","Capítulo 1: "
+                + "\nsol formaban este color", "Capítulo 1: "
                 + "\nEl rastro cálido de Toronja", 6));
 
         paginas.add(new PaginaInformativa(
@@ -100,7 +100,7 @@ public class Libro {
                 + "\nun limonero escuchó un dulce"
                 + "\nmaullido: ¡era LIMÓN!"
                 + "\n\nSu pelaje amarillo y verde "
-                + "\nse confundía con el pasto fresco.", "Capítulo 2: "
+                + "\nse confundía con las hojas.", "Capítulo 2: "
                 + "\nLa travesura de Limón", 8));
 
         paginas.add(new PaginaInformativa(
@@ -145,36 +145,51 @@ public class Libro {
                 + "\nEl sueño nocturno de Uva", 13));
 
     }
-    
-    public PaginaInformativa obtenerCap(int indice){
-        return (PaginaInformativa)paginas.get(indice); // ArrayList y polimorfismo
+
+    public PaginaInformativa obtenerCap(int indice) {
+        return (PaginaInformativa) paginas.get(indice); // ArrayList y polimorfismo
     }
 
     public void cargarActividades() {
 
         String[] opciones1 = {"Azul y Amarillo", "Rojo y Amarillo", "Rojo y Azul"};
         String[] opciones2 = {"Rojo, Amarillo y Azul", "Naranja, Verde y Morado", "Rojo, Naranja y Amarillo"};
-        String[] opciones3 = {"Ambos son colores cálidos", "Ambos son colores fríos", "El azul es cálido y el morado es frío"};
-        String[] opciones4 = {"Morado", "Naranja", "Verde"};
-        String[] opciones5 = {"Toronja", "Limón", "Uva"};
+        String[] opciones3 = {"En un bosque de pinos oscuros", "En un huerto bañado por el sol", "Junto a un lago cristalino"};
+        String[] opciones4 = {"El rojo es frío y el naranja es cálido", "Ambos son colores fríos", "Ambos son colores cálidos"};
+        String[] opciones5 = {"Limón", "Mandarina", "Uva"};
 
-        preguntas[0][0] = new ActividadMultiple(opciones1, "Rojo y Amarillo", "¿Qué combinación de colores crea el color naranja del pelaje de Toronja?", "Selecciona la respuesta segun la historia", 1);
-        preguntas[0][1] = new ActividadMultiple(opciones2, "Rojo, Amarillo y Azul", "¿Cuál grupo contiene los colores primarios?", "Selecciona la respuesta segun la historia", 2);
-        preguntas[0][2] = new ActividadMultiple(opciones3, "Ambos son colores fríos", "¿Cómo se clasifican los colores del pelaje de Uva según su temperatura?", "Selecciona la respuesta segun la historia", 3);
-        preguntas[0][3] = new ActividadMultiple(opciones4, "Verde", "¿Qué color nace al mezclar el amarillo del sol con el azul del océano?", "Selecciona la respuesta segun la historia", 4);
-        preguntas[0][4] = new ActividadMultiple(opciones5, "Limón", "¿Qué gatito tiene en su pelaje un color cálido y un color frío?", "Selecciona la respuesta segun la historia", 5);
+        preguntas[0][0] = new ActividadMultiple(opciones1, "Rojo y Amarillo", "¿Qué combinación de colores crea el color naranja del pelaje de Toronja?", "Pista: El naranja es el resultado de dos colores cálidos"
+                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 1);
+        preguntas[0][1] = new ActividadMultiple(opciones2, "Rojo, Amarillo y Azul", "¿Cuál grupo contiene los colores primarios?", "Pista: Cada uno de los gatos lleva uno de estos colores"
+                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 2);
+        preguntas[0][2] = new ActividadMultiple(opciones3, "En un huerto bañado por el sol", "¿Dónde encontró Mamá Arcoíris a Toronja al iniciar su búsqueda?", "Pista: En este lugar había mucha luz"
+                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 3);
+        preguntas[0][3] = new ActividadMultiple(opciones4, "Ambos son colores cálidos", "¿Cómo se clasifican los colores del pelaje de Toronja según su temperatura?", "Pista: El pelaje de Toronja se asemeja al fuego"
+                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 4);
+        preguntas[0][4] = new ActividadMultiple(opciones5, "Mandarina", "¿Qué fruto es del mismo color que el pelaje de Toronja?", "Pista: La cáscara de este fruto se pela fácilmente"
+                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 5);
 
-        preguntas[1][0] = new ActividadVerdaderoFalso(true, "El color rojo del pelaje de Toronja es un color cálido y primario", "Indique si el enunciado es verdadero o falso", 6);
-        preguntas[1][1] = new ActividadVerdaderoFalso(false, "El color morado del pelaje de Uva es un color primario", "Indique si el enunciado es verdadero o falso", 7);
-        preguntas[1][2] = new ActividadVerdaderoFalso(true, "El verde es un color frío que se forma combinando amarillo y azul", "Indique si el enunciado es verdadero o falso", 8);
-        preguntas[1][3] = new ActividadVerdaderoFalso(false, "Los colores cálidos son el azul, el verde y el morado", "Indique si el enunciado es verdadero o falso", 9);
-        preguntas[1][4] = new ActividadVerdaderoFalso(true, "Los colores secundarios nacen al mezclar dos colores primarios", "Indique si el enunciado es verdadero o falso", 10);
+        preguntas[1][0] = new ActividadVerdaderoFalso(true, "Mamá Arcoíris encontró a Limón escondido entre las ramas de un limonero", "Pista: El color de Limón se confundía entre hojas"
+                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 6);
+        preguntas[1][1] = new ActividadVerdaderoFalso(false, "Los colores del pelaje de Limón pertenecen ambos al grupo de los colores fríos", "Pista: El amarillo transmite energía"
+                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 7);
+        preguntas[1][2] = new ActividadVerdaderoFalso(true, "El color amarillo del pelaje de Limón es el mismo que el de los girasoles", "Pista: Los girasoles son reconocidos por sus petalos amarillos"
+                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 8);
+        preguntas[1][3] = new ActividadVerdaderoFalso(false, "El color verde del pelaje de Limón es un color primario que no necesita mezclarse", "Pista: El verde es el resultado de la combinación de dos colores"
+                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 9);
+        preguntas[1][4] = new ActividadVerdaderoFalso(true, "El verde es un color que se forma combinando amarillo y azul", "Pista: El verde es el resultado de un color frío y uno cálido"
+                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 10);
 
-        preguntas[2][0] = new ActividadArrastrar("Verde", "Frío", "El color verde es...", "Clasifica los colores en cálidos o fríos", 11);
-        preguntas[2][0] = new ActividadArrastrar("Rojo", "Cálido", "El rojo verde es...", "Clasifica los colores en cálidos o fríos", 12);
-        preguntas[2][0] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Clasifica los colores en cálidos o fríos", 13);
-        preguntas[2][0] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Clasifica los colores en cálidos o fríos", 14);
-        preguntas[2][0] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Clasifica los colores en cálidos o fríos", 15);
+        preguntas[2][0] = new ActividadArrastrar("Verde", "Frío", "El color verde es...", "Pista: El verde transmite frescura"
+                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 11);
+        preguntas[2][0] = new ActividadArrastrar("Rojo", "Cálido", "El rojo verde es...", "Pista: El rojo recuerda al fuego"
+                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 12);
+        preguntas[2][0] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Pista: El amarillo transmite energía"
+                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 13);
+        preguntas[2][0] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Pista: El azul refleja la calma"
+                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 14);
+        preguntas[2][0] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Pista: El naranja trnsmite cercanía"
+                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 15);
 
     }
 

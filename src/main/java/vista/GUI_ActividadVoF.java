@@ -70,7 +70,7 @@ public class GUI_ActividadVoF extends javax.swing.JFrame {
 
         lbLCapitulo3.setFont(new java.awt.Font("Rockwell Extra Bold", 0, 36)); // NOI18N
         lbLCapitulo3.setForeground(new java.awt.Color(255, 255, 255));
-        lbLCapitulo3.setText("CAPITULO 3");
+        lbLCapitulo3.setText("CAPITULO 2");
         pnlBack.add(lbLCapitulo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 10, -1, -1));
 
         btnOpcion1.setBackground(new java.awt.Color(255, 102, 102));

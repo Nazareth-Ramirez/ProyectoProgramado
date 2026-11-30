@@ -63,7 +63,7 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
 
         lblCapitulo2.setFont(new java.awt.Font("Rockwell Extra Bold", 0, 36)); // NOI18N
         lblCapitulo2.setForeground(new java.awt.Color(255, 255, 255));
-        lblCapitulo2.setText("CAPITULO 2");
+        lblCapitulo2.setText("CAPITULO 3");
         pnlBack.add(lblCapitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 0, -1, -1));
 
         lblOp1.setForeground(new java.awt.Color(255, 255, 255));
