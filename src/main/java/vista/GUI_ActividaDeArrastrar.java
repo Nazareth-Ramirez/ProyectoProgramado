@@ -6,7 +6,6 @@ package vista;
 
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -17,37 +16,19 @@ import javax.swing.SwingUtilities;
  *
  * @author yaris
  */
-public class GUI_ActividadArrastrar extends javax.swing.JFrame {
+public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
     
 
     /**
-     * Creates new form GUI_Pagina2
+     * Creates new form GUI_ActividaDeArrastrar
      */
-    public GUI_ActividadArrastrar() {
+    public GUI_ActividaDeArrastrar() {
         initComponents();
+        
         posicionOrigi = lblOp1.getLocation();
-
         configurarArrastre();
-        
-        
     }
-    
-    public void btnCapitulo2Multi(ActionListener listener){
-        
-        btnVolverMenu.setActionCommand("VOLVER MENU");
-        btnSiguiente.setActionCommand("SIGUIENTE");
-        
-        btnVolverMenu.addActionListener(listener);
-        btnSiguiente.addActionListener(listener);
-    }
-    
-    //TEXTO
-    public void mostrarPregunta(String texto, String[] opciones) {
-        txtPreguntas.setText(texto);
 
-        lblOp1.setText(opciones[0]);
-    }
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -58,88 +39,51 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
-        btnSiguiente = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtPreguntas = new javax.swing.JTextArea();
-        lblCapitulo2 = new javax.swing.JLabel();
+        btnSiguiente = new javax.swing.JButton();
         lblFrios = new javax.swing.JLabel();
         lblCalidos = new javax.swing.JLabel();
         lblOp1 = new javax.swing.JLabel();
-<<<<<<< HEAD
-=======
-        lblOp2 = new javax.swing.JLabel();
-        lblOp3 = new javax.swing.JLabel();
-        lblOp4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtPregunta = new javax.swing.JTextArea();
-        btnSiguiente = new javax.swing.JButton();
->>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
+        txtPreguntas = new javax.swing.JTextArea();
         lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/btnVolverMenu.png"))); // NOI18N
+        btnVolverMenu.setContentAreaFilled(false);
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
+
         btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
         btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 14)); // NOI18N
         btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
         btnSiguiente.setText("SIGUIENTE");
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 490, 130, 30));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(778, 490, 140, -1));
 
-        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverMenu.png"))); // NOI18N
-        btnVolverMenu.setContentAreaFilled(false);
-        btnVolverMenu.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, -1));
+        lblFrios.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 14)); // NOI18N
+        lblFrios.setForeground(new java.awt.Color(255, 255, 255));
+        lblFrios.setText("FRIOS");
+        pnlBack.add(lblFrios, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 210, -1, -1));
+
+        lblCalidos.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 14)); // NOI18N
+        lblCalidos.setForeground(new java.awt.Color(255, 255, 255));
+        lblCalidos.setText("CALIDOS");
+        pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 210, -1, -1));
+
+        lblOp1.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 14)); // NOI18N
+        lblOp1.setForeground(new java.awt.Color(255, 255, 255));
+        lblOp1.setText("jLabel3");
+        pnlBack.add(lblOp1, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 360, -1, -1));
 
         txtPreguntas.setColumns(20);
         txtPreguntas.setRows(5);
         jScrollPane1.setViewportView(txtPreguntas);
 
-        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 80, 570, 80));
+        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 80, 460, -1));
 
-        lblCapitulo2.setFont(new java.awt.Font("Rockwell Extra Bold", 0, 36)); // NOI18N
-        lblCapitulo2.setForeground(new java.awt.Color(255, 255, 255));
-        lblCapitulo2.setText("CAPITULO 3");
-        pnlBack.add(lblCapitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 0, -1, -1));
-
-        lblFrios.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
-        lblFrios.setForeground(new java.awt.Color(255, 255, 255));
-        lblFrios.setText("FRIOS");
-<<<<<<< HEAD
-        pnlBack.add(lblFrios, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 220, -1, 20));
-=======
-        pnlBack.add(lblFrios, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 160, -1, 20));
->>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
-
-        lblCalidos.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
-        lblCalidos.setForeground(new java.awt.Color(255, 255, 255));
-        lblCalidos.setText("CALIDOS");
-<<<<<<< HEAD
-        pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 210, -1, -1));
-=======
-        pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 150, -1, -1));
->>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
-
-        lblOp1.setFont(new java.awt.Font("Impact", 0, 24)); // NOI18N
-        lblOp1.setForeground(new java.awt.Color(255, 255, 255));
-        lblOp1.setText("jLabel1");
-        pnlBack.add(lblOp1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 330, 210, 90));
-
-        txtPregunta.setColumns(20);
-        txtPregunta.setRows(5);
-        jScrollPane1.setViewportView(txtPregunta);
-
-        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 66, 520, 70));
-
-        btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
-        btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
-        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
-        btnSiguiente.setText("Siguiente");
-        btnSiguiente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 490, 100, 30));
-
-        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoMenuPreguntas.png"))); // NOI18N
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/FondoMenuPreguntas.png"))); // NOI18N
         lblFondo.setText("jLabel1");
         pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 530));
 
@@ -160,13 +104,28 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-   
+    
+    
+    public void btnCapitulo2Multi(ActionListener listener){
+        
+        btnVolverMenu.setActionCommand("VOLVER MENU");
+        btnSiguiente.setActionCommand("SIGUIENTE");
+        
+        btnVolverMenu.addActionListener(listener);
+        btnSiguiente.addActionListener(listener);
+    }
+    
+    //TEXTO
+    public void mostrarPregunta(String texto, String[] opciones) {
+        txtPreguntas.setText(texto);
+
+        lblOp1.setText(opciones[0]);
+    }
     
     
     
-   ///pendiente ver esto de como arrastrar
-    ///se supone que eso es solo para uno
-    // Posición inicial 
+    
+     // Posición inicial 
     private Point posicionOrigi;
 
 // donde presiona con el mouse
@@ -190,12 +149,9 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
      * Creates new form PanelArrastrar
      */
     
-<<<<<<< HEAD
+
    
     public void mostrarElemento(String texto) {
-=======
-    public void mostrarElemento(String elemento) {
->>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
 
         this.elemento= texto;
 
@@ -259,7 +215,7 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
                 }
 
                 // Del JLabel a JPanel
-                Point punto = SwingUtilities.convertPoint(lblOp1,e.getPoint(),GUI_ActividadArrastrar.this);//EN PROCESO
+                Point punto = SwingUtilities.convertPoint(lblOp1,e.getPoint(),GUI_ActividaDeArrastrar.this);//EN PROCESO
 
                 int x = punto.x - puntoPulsado.x;
                 int y = punto.y - puntoPulsado.y;
@@ -343,16 +299,10 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblCalidos;
-    private javax.swing.JLabel lblCapitulo2;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblFrios;
     private javax.swing.JLabel lblOp1;
     private javax.swing.JPanel pnlBack;
-<<<<<<< HEAD
     private javax.swing.JTextArea txtPreguntas;
-=======
-    private javax.swing.JTextArea txtPregunta;
->>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
     // End of variables declaration//GEN-END:variables
 }
-

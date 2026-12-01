@@ -13,7 +13,7 @@ import modelo.ActividadVerdaderoFalso;
 import modelo.Libro;
 import modelo.PaginaActividad;
 import modelo.Progreso;
-import vista.GUI_ActividadArrastrar;
+import vista.GUI_ActividaDeArrastrar;
 import vista.GUI_ActividadVoF;
 import vista.GUI_ActividadPreguntaMulti;
 import vista.GUI_Menu;
@@ -29,7 +29,7 @@ public class ControladorActividades implements ActionListener {
     private GUI_ActividadVoF vistaVoF;
     private Libro modelo;
     private Progreso progreso;
-    private GUI_ActividadArrastrar vistaArrastrar;
+    private GUI_ActividaDeArrastrar vistaArrastrar;
     
     
     private int numeroCapitulo;
@@ -105,7 +105,7 @@ public class ControladorActividades implements ActionListener {
 
         } else if(numeroCapitulo ==2){
 
-            vistaArrastrar = new GUI_ActividadArrastrar();
+            vistaArrastrar = new GUI_ActividaDeArrastrar();
             vistaArrastrar.addArrastreListener(this);
 
         } else {
