@@ -81,7 +81,7 @@ public class GUI_ActividadPreguntaMulti extends javax.swing.JFrame {
         lblNombre.setFont(new java.awt.Font("Rockwell Extra Bold", 0, 36)); // NOI18N
         lblNombre.setForeground(new java.awt.Color(255, 255, 255));
         lblNombre.setText("CAPITULO 1");
-        pnlBack.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 0, 260, 50));
+        pnlBack.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 0, 260, 50));
 
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverMenu.png"))); // NOI18N
         btnVolverMenu.setContentAreaFilled(false);
@@ -91,19 +91,19 @@ public class GUI_ActividadPreguntaMulti extends javax.swing.JFrame {
         btnOpcion1.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
         btnOpcion1.setForeground(new java.awt.Color(255, 255, 255));
         btnOpcion1.setText("jButton1");
-        pnlBack.add(btnOpcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 300, 240, 130));
+        pnlBack.add(btnOpcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 300, 270, 130));
 
         btnOpcion2.setBackground(new java.awt.Color(255, 102, 102));
         btnOpcion2.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
         btnOpcion2.setForeground(new java.awt.Color(255, 255, 255));
         btnOpcion2.setText("jButton2");
-        pnlBack.add(btnOpcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 300, 230, 130));
+        pnlBack.add(btnOpcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 300, 270, 130));
 
         btnOpcion3.setBackground(new java.awt.Color(255, 102, 102));
         btnOpcion3.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
         btnOpcion3.setForeground(new java.awt.Color(255, 255, 255));
         btnOpcion3.setText("jButton3");
-        pnlBack.add(btnOpcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 300, 230, 130));
+        pnlBack.add(btnOpcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 300, 250, 130));
 
         btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
         btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N

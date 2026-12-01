@@ -74,6 +74,10 @@ public class ControladorActividades implements ActionListener {
             case "VOLVER MENU":
                 volverMenu();
                 break;
+
+            case "RESPONDER_ARRASTRE":
+                responderArrastre();
+                break;
         }
     }
 
@@ -106,7 +110,7 @@ public class ControladorActividades implements ActionListener {
         } else if(numeroCapitulo ==2){
 
             vistaArrastrar = new GUI_ActividaDeArrastrar();
-            vistaArrastrar.addArrastreListener(this);
+            vistaArrastrar.btnCapitulo2Multi(this);
 
         } else {
             vistaActividad = new GUI_ActividadPreguntaMulti();
@@ -123,7 +127,8 @@ public class ControladorActividades implements ActionListener {
 
             ActividadArrastrar arrastrar = (ActividadArrastrar) pregunta;
 
-            vistaArrastrar.mostrarElemento(arrastrar.getElemento());
+            vistaArrastrar.mostrarPregunta(pregunta.getEnunciado(),arrastrar.getElemento());
+            
 
         } else {
 
@@ -210,18 +215,24 @@ public class ControladorActividades implements ActionListener {
             
         } else {
             ReproductorSonido.reproducir("incorrecto.mp3");
-            JOptionPane.showMessageDialog(vistaActividad, "La respuesta es incorrecta.");
-            JOptionPane.showMessageDialog(vistaActividad, pregunta.getPista());
+            JOptionPane.showMessageDialog(vistaActividad, "¡La respuesta es incorrecta! "+"\n\n" +pregunta.getPista());
             
         }
     }
 
     public void siguientePregunta() {
         if (!preguntaRespondida) {
+
             if (numeroCapitulo == 1) {
 
                 JOptionPane.showMessageDialog(
                         vistaVoF,
+                        "Primero debes responder la pregunta.");
+
+            } else if (numeroCapitulo == 2) {
+
+                JOptionPane.showMessageDialog(
+                        vistaArrastrar,
                         "Primero debes responder la pregunta.");
 
             } else {
@@ -230,9 +241,9 @@ public class ControladorActividades implements ActionListener {
                         vistaActividad,
                         "Primero debes responder la pregunta.");
             }
+
             return;
         }
-
         if (indicePregunta < 4) {
             indicePregunta++;
             mostrarPregunta();
@@ -287,6 +298,39 @@ public class ControladorActividades implements ActionListener {
 
         vistaMenu.setLocationRelativeTo(null);
         vistaMenu.setVisible(true);
+    }
+    
+    public void responderArrastre() {
+
+        PaginaActividad pregunta
+                = modelo.obtenerPregunta(numeroCapitulo, indicePregunta);
+
+        ActividadArrastrar arrastrar = (ActividadArrastrar) pregunta;
+
+        String respuesta = vistaArrastrar.obtenerRespuesta();
+
+        boolean correcta = arrastrar.validarRespuesta(respuesta);
+
+        progreso.registrarRespuesta(correcta);
+
+        preguntaRespondida = true;
+
+        if (correcta) {
+
+            ReproductorSonido.reproducir("correcto.mp3");
+
+            JOptionPane.showMessageDialog(
+                    vistaArrastrar,
+                    "¡La respuesta es correcta!");
+
+        } else {
+
+            ReproductorSonido.reproducir("incorrecto.mp3");
+
+            JOptionPane.showMessageDialog( vistaArrastrar,"¡La respuesta es incorrecta!"+ "\n\n"+pregunta.getPista());
+                   
+         
+        }
     }
 
 }

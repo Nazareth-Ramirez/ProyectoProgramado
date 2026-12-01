@@ -43,7 +43,7 @@ public class ControladorResultados implements ActionListener {
                 volverMenu();
                 break;
             case "SALIR":
-                
+                System.exit(0);
                 break;
         }
 

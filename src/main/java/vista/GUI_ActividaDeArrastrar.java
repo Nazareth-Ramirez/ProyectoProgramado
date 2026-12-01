@@ -6,6 +6,7 @@ package vista;
 
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -43,6 +44,7 @@ public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
         btnSiguiente = new javax.swing.JButton();
         lblFrios = new javax.swing.JLabel();
         lblCalidos = new javax.swing.JLabel();
+        lblNombre = new javax.swing.JLabel();
         lblOp1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtPreguntas = new javax.swing.JTextArea();
@@ -71,6 +73,11 @@ public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
         lblCalidos.setForeground(new java.awt.Color(255, 255, 255));
         lblCalidos.setText("CALIDOS");
         pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 210, -1, -1));
+
+        lblNombre.setFont(new java.awt.Font("Rockwell Extra Bold", 0, 36)); // NOI18N
+        lblNombre.setForeground(new java.awt.Color(255, 255, 255));
+        lblNombre.setText("CAPITULO 3");
+        pnlBack.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 0, 260, 50));
 
         lblOp1.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 14)); // NOI18N
         lblOp1.setForeground(new java.awt.Color(255, 255, 255));
@@ -113,13 +120,15 @@ public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
         
         btnVolverMenu.addActionListener(listener);
         btnSiguiente.addActionListener(listener);
+        
+        addArrastreListener(listener);
     }
     
     //TEXTO
-    public void mostrarPregunta(String texto, String[] opciones) {
+    public void mostrarPregunta(String texto, String elemento) {
         txtPreguntas.setText(texto);
 
-        lblOp1.setText(opciones[0]);
+        mostrarElemento(elemento);
     }
     
     
@@ -255,11 +264,11 @@ public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
                 // Solicitud del delemento
                 if (lblFrios.getBounds().contains(centro)) {
 
-                    destino = "Frio";
+                    destino = "Frío";
 
                 } else if (lblCalidos.getBounds().contains(centro)) {
 
-                    destino = "Calidos";
+                    destino = "Cálido";
                 }
 
                 puntoPulsado = null;
@@ -275,15 +284,19 @@ public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
                 // Guardamos la respuesta
                 respuesta = elemento + ":" + destino;
 
-                // no responder otra vez
+                // Desactivamos el arrastre
                 arrastrarHabili = false;
 
-                // Notificacion al controlador
+                // Avisamos al controlador
                 if (listenerArrastre != null) {
 
-//                    listenerArrastre.actionPerformed(
-//                            new ActionEvent(PanelArrastrar.this,ActionEvent.ACTION_PERFORMED,"arrastrar"));
-                }
+                    listenerArrastre.actionPerformed(
+                            new ActionEvent( GUI_ActividaDeArrastrar.this,
+                                    ActionEvent.ACTION_PERFORMED,
+                                    "RESPONDER_ARRASTRE"
+                            )
+                    );
+}
             }
         };
 
@@ -301,6 +314,7 @@ public class GUI_ActividaDeArrastrar extends javax.swing.JFrame {
     private javax.swing.JLabel lblCalidos;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblFrios;
+    private javax.swing.JLabel lblNombre;
     private javax.swing.JLabel lblOp1;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JTextArea txtPreguntas;
