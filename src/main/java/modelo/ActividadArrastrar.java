@@ -13,8 +13,8 @@ public class ActividadArrastrar extends PaginaActividad {
     private String elemento;
     private String respuestaCorrecta;
 
-    public ActividadArrastrar(String elemento, String respuestaCorrecta, String enunciado, String titulo, int numeroPagina) {
-        super(enunciado, titulo, numeroPagina);
+    public ActividadArrastrar(String elemento, String respuestaCorrecta, String enunciado, String pista, String titulo, int numeroPagina) {
+        super(enunciado, pista, titulo, numeroPagina);
         this.elemento = elemento;
         this.respuestaCorrecta = respuestaCorrecta;
     }

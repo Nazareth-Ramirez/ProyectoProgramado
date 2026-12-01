@@ -66,6 +66,15 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
         lblFrios = new javax.swing.JLabel();
         lblCalidos = new javax.swing.JLabel();
         lblOp1 = new javax.swing.JLabel();
+<<<<<<< HEAD
+=======
+        lblOp2 = new javax.swing.JLabel();
+        lblOp3 = new javax.swing.JLabel();
+        lblOp4 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtPregunta = new javax.swing.JTextArea();
+        btnSiguiente = new javax.swing.JButton();
+>>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
         lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -91,23 +100,44 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
 
         lblCapitulo2.setFont(new java.awt.Font("Rockwell Extra Bold", 0, 36)); // NOI18N
         lblCapitulo2.setForeground(new java.awt.Color(255, 255, 255));
-        lblCapitulo2.setText("CAPITULO 2");
+        lblCapitulo2.setText("CAPITULO 3");
         pnlBack.add(lblCapitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 0, -1, -1));
 
         lblFrios.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
         lblFrios.setForeground(new java.awt.Color(255, 255, 255));
         lblFrios.setText("FRIOS");
+<<<<<<< HEAD
         pnlBack.add(lblFrios, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 220, -1, 20));
+=======
+        pnlBack.add(lblFrios, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 160, -1, 20));
+>>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
 
         lblCalidos.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 24)); // NOI18N
         lblCalidos.setForeground(new java.awt.Color(255, 255, 255));
         lblCalidos.setText("CALIDOS");
+<<<<<<< HEAD
         pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 210, -1, -1));
+=======
+        pnlBack.add(lblCalidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 150, -1, -1));
+>>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
 
         lblOp1.setFont(new java.awt.Font("Impact", 0, 24)); // NOI18N
         lblOp1.setForeground(new java.awt.Color(255, 255, 255));
         lblOp1.setText("jLabel1");
         pnlBack.add(lblOp1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 330, 210, 90));
+
+        txtPregunta.setColumns(20);
+        txtPregunta.setRows(5);
+        jScrollPane1.setViewportView(txtPregunta);
+
+        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 66, 520, 70));
+
+        btnSiguiente.setBackground(new java.awt.Color(0, 0, 0));
+        btnSiguiente.setFont(new java.awt.Font("Gill Sans Ultra Bold", 0, 12)); // NOI18N
+        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 490, 100, 30));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoMenuPreguntas.png"))); // NOI18N
         lblFondo.setText("jLabel1");
@@ -134,7 +164,7 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
     
     
     
-    ///pendiente ver esto de como arrastrar
+   ///pendiente ver esto de como arrastrar
     ///se supone que eso es solo para uno
     // Posición inicial 
     private Point posicionOrigi;
@@ -160,8 +190,12 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
      * Creates new form PanelArrastrar
      */
     
+<<<<<<< HEAD
    
     public void mostrarElemento(String texto) {
+=======
+    public void mostrarElemento(String elemento) {
+>>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
 
         this.elemento= texto;
 
@@ -314,6 +348,11 @@ public class GUI_ActividadArrastrar extends javax.swing.JFrame {
     private javax.swing.JLabel lblFrios;
     private javax.swing.JLabel lblOp1;
     private javax.swing.JPanel pnlBack;
+<<<<<<< HEAD
     private javax.swing.JTextArea txtPreguntas;
+=======
+    private javax.swing.JTextArea txtPregunta;
+>>>>>>> 38e00f04ca2b99f12763eaab8f017b255dee14d6
     // End of variables declaration//GEN-END:variables
 }
+

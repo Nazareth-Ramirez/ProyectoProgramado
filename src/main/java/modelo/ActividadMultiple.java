@@ -13,8 +13,8 @@ public class ActividadMultiple extends PaginaActividad {
     private String[] opciones;
     private String respuestaCorrecta;
 
-    public ActividadMultiple(String[] opciones, String respuestaCorrecta, String enunciado, String titulo, int numeroPagina) {
-        super(enunciado, titulo, numeroPagina);
+    public ActividadMultiple(String[] opciones, String respuestaCorrecta, String enunciado, String pista, String titulo, int numeroPagina) {
+        super(enunciado, pista, titulo, numeroPagina);
         this.opciones = opciones;
         this.respuestaCorrecta = respuestaCorrecta;
     }

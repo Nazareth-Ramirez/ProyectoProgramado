@@ -11,12 +11,17 @@ package modelo;
 public abstract class PaginaActividad extends Pagina implements Evaluable {
     
     private String enunciado;
+    private String pista;
 
-    public PaginaActividad(String enunciado, String titulo, int numeroPagina) {
+    public PaginaActividad(String enunciado, String pista, String titulo, int numeroPagina) {
         super(titulo, numeroPagina);
         this.enunciado = enunciado;
+        this.pista = pista;
     }
-    
+
+    public String getPista() {
+        return pista;
+    }
     
     public String getEnunciado() {
         return enunciado;

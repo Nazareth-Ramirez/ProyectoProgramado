@@ -57,8 +57,8 @@ public class GUI_Final extends javax.swing.JFrame {
         btnOtroIntento.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.add(btnOtroIntento, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 500, 160, 30));
 
-        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoMenuPreguntas.png"))); // NOI18N
-        jPanel1.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ImagenFinal.png"))); // NOI18N
+        jPanel1.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

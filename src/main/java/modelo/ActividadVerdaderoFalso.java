@@ -12,8 +12,8 @@ public class ActividadVerdaderoFalso extends PaginaActividad {
 
     private boolean respuestaCorrecta;
 
-    public ActividadVerdaderoFalso(boolean respuestaCorrecta, String enunciado, String titulo, int numeroPagina) {
-        super(enunciado, titulo, numeroPagina);
+    public ActividadVerdaderoFalso(boolean respuestaCorrecta, String enunciado, String pista, String titulo, int numeroPagina) {
+        super(enunciado, pista, titulo, numeroPagina);
         this.respuestaCorrecta = respuestaCorrecta;
     }
 

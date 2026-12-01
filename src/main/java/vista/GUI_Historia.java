@@ -69,38 +69,54 @@ public class GUI_Historia extends javax.swing.JFrame {
         btnSiguiente = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
         btnIniciarPreguntas = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        lblImagenGatos = new javax.swing.JLabel();
         txtContenido = new javax.swing.JTextArea();
         lblFondo = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnAnteriorPagina.png"))); // NOI18N
+        btnAnterior.setBorderPainted(false);
         btnAnterior.setContentAreaFilled(false);
         pnlBack.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 380, -1, -1));
 
         btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnSiguientePagina.png"))); // NOI18N
+        btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 380, -1, -1));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 380, -1, -1));
 
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnVolverMenu.png"))); // NOI18N
+        btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
         pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
 
         btnIniciarPreguntas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnIniciarPreguntas.png"))); // NOI18N
+        btnIniciarPreguntas.setBorderPainted(false);
         btnIniciarPreguntas.setContentAreaFilled(false);
         pnlBack.add(btnIniciarPreguntas, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 10, 150, 40));
 
-        txtContenido.setColumns(20);
-        txtContenido.setRows(5);
-        jScrollPane1.setViewportView(txtContenido);
+        lblImagenGatos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ImagenHistoria.png"))); // NOI18N
+        pnlBack.add(lblImagenGatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 110, -1, -1));
 
-        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 100, 180, 260));
+        txtContenido.setEditable(false);
+        txtContenido.setBackground(new java.awt.Color(255, 255, 255));
+        txtContenido.setColumns(20);
+        txtContenido.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        txtContenido.setRows(5);
+        txtContenido.setBorder(null);
+        txtContenido.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        txtContenido.setOpaque(false);
+        pnlBack.add(txtContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 110, 180, 260));
+        txtContenido.getAccessibleContext().setAccessibleDescription("");
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/FondoHistoria.png"))); // NOI18N
         pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 540));
+
+        jScrollPane1.setVerifyInputWhenFocusTarget(false);
+        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 110, 180, 260));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -128,6 +144,7 @@ public class GUI_Historia extends javax.swing.JFrame {
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblImagenGatos;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JTextArea txtContenido;
     // End of variables declaration//GEN-END:variables

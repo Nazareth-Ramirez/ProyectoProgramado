@@ -52,6 +52,8 @@ public class ControladorPortada implements ActionListener{
         GUI_Menu vistaMenu = new GUI_Menu();
         //ControladorLibro controlMenu = new ControladorLibro(vistaMenu, vista );
 
+        ControladorMenu controlMenu = new ControladorMenu(vistaMenu, vista );
+
         vista.setVisible(false);
         vistaMenu.setLocationRelativeTo(null);
         vistaMenu.setVisible(true);
