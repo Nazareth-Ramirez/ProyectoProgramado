@@ -182,13 +182,13 @@ public class Libro {
 
         preguntas[2][0] = new ActividadArrastrar("Verde", "Frío", "El color verde es...", "Pista: El verde transmite frescura"
                 + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 11);
-        preguntas[2][0] = new ActividadArrastrar("Rojo", "Cálido", "El rojo verde es...", "Pista: El rojo recuerda al fuego"
+        preguntas[2][1] = new ActividadArrastrar("Rojo", "Cálido", "El rojo verde es...", "Pista: El rojo recuerda al fuego"
                 + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 12);
-        preguntas[2][0] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Pista: El amarillo transmite energía"
+        preguntas[2][2] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Pista: El amarillo transmite energía"
                 + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 13);
-        preguntas[2][0] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Pista: El azul refleja la calma"
+        preguntas[2][3] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Pista: El azul refleja la calma"
                 + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 14);
-        preguntas[2][0] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Pista: El naranja trnsmite cercanía"
+        preguntas[2][4] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Pista: El naranja trnsmite cercanía"
                 + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 15);
 
     }

@@ -13,6 +13,7 @@ import modelo.ActividadVerdaderoFalso;
 import modelo.Libro;
 import modelo.PaginaActividad;
 import modelo.Progreso;
+import vista.GUI_ActividadArrastrar;
 import vista.GUI_ActividadVoF;
 import vista.GUI_ActividadPreguntaMulti;
 import vista.GUI_Menu;
@@ -28,6 +29,7 @@ public class ControladorActividades implements ActionListener {
     private GUI_ActividadVoF vistaVoF;
     private Libro modelo;
     private Progreso progreso;
+    private GUI_ActividadArrastrar vistaArrastrar;
     
     
     private int numeroCapitulo;
@@ -83,11 +85,15 @@ public class ControladorActividades implements ActionListener {
             vistaVoF.setLocationRelativeTo(null);
             vistaVoF.setVisible(true);
 
+        } else if (numeroCapitulo == 2) {
+
+            vistaArrastrar.setLocationRelativeTo(null);
+            vistaArrastrar.setVisible(true);
+
         } else {
 
             vistaActividad.setLocationRelativeTo(null);
             vistaActividad.setVisible(true);
-
         }
     }
 
@@ -97,52 +103,55 @@ public class ControladorActividades implements ActionListener {
             vistaVoF = new GUI_ActividadVoF();
             vistaVoF.btnCapitulo3(this);
 
-        } else {
+        } else if(numeroCapitulo ==2){
 
+            vistaArrastrar = new GUI_ActividadArrastrar();
+            vistaArrastrar.addArrastreListener(this);
+
+        } else {
             vistaActividad = new GUI_ActividadPreguntaMulti();
             vistaActividad.btnCapitulo1(this);
-
         }
     }
 
     public void mostrarPregunta() {
+
         PaginaActividad pregunta
                 = modelo.obtenerPregunta(numeroCapitulo, indicePregunta);
 
-        String[] opciones;
-        String enunciado = pregunta.getEnunciado();
-
-        if (numeroCapitulo == 0) {
-
-            ActividadMultiple multiple = (ActividadMultiple) pregunta;
-            opciones = multiple.getOpciones();
-
-        } else if (numeroCapitulo == 1) {
-
-            opciones = new String[]{"Verdadero", "Falso"};
-
-        } else {
-
-            opciones = new String[]{"Cálido", "Frío"};
+        if (numeroCapitulo == 2) {
 
             ActividadArrastrar arrastrar = (ActividadArrastrar) pregunta;
 
-            enunciado = "El color " + arrastrar.getElemento() + " es...";
-        }
-
-        if (numeroCapitulo == 1) {
-
-            
-            vistaVoF.mostrarPregunta(enunciado);
-            vistaVoF.habilitarOpciones(true, false);
-//            vistaVoF.habilitarSiguiente(false);
+            vistaArrastrar.mostrarElemento(arrastrar.getElemento());
 
         } else {
 
-            vistaActividad.mostrarPregunta(
-                    enunciado, opciones, indicePregunta + 1, 5);
+            String[] opciones;
+            String enunciado = pregunta.getEnunciado();
 
-            vistaActividad.habilitarOpciones(true);
+            if (numeroCapitulo == 0) {
+
+                ActividadMultiple multiple = (ActividadMultiple) pregunta;
+                opciones = multiple.getOpciones();
+
+            } else {
+
+                opciones = new String[]{"Verdadero", "Falso"};
+            }
+
+            if (numeroCapitulo == 1) {
+
+                vistaVoF.mostrarPregunta(enunciado);
+                vistaVoF.habilitarOpciones(true, false);
+
+            } else {
+
+                vistaActividad.mostrarPregunta(
+                        enunciado, opciones, indicePregunta + 1, 5);
+
+                vistaActividad.habilitarOpciones(true);
+            }
         }
 
         preguntaRespondida = false;
@@ -235,6 +244,10 @@ public class ControladorActividades implements ActionListener {
     public void terminarCapitulo() {
         if (numeroCapitulo == 1) {
             vistaVoF.dispose();
+
+        } else if (numeroCapitulo == 2) {
+            vistaArrastrar.dispose();
+
         } else {
             vistaActividad.dispose();
         }
@@ -264,6 +277,10 @@ public class ControladorActividades implements ActionListener {
     public void volverMenu() {
         if (numeroCapitulo == 1) {
             vistaVoF.dispose();
+
+        } else if (numeroCapitulo == 2) {
+            vistaArrastrar.dispose();
+
         } else {
             vistaActividad.dispose();
         }
