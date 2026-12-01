@@ -69,6 +69,7 @@ public class ControladorMenu implements ActionListener {
     
     public void abrirActivi() {
         ControladorActividades actividades = new ControladorActividades(vistaMenu, modelo, progreso, 0);
+        actividades.setRecorridoActividades(true);
         actividades.abrirActividad();
         vistaMenu.setVisible(false);
     }

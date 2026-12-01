@@ -35,6 +35,7 @@ public class ControladorActividades implements ActionListener {
     private int numeroCapitulo;
     private int indicePregunta;
     private boolean preguntaRespondida;
+    private boolean recorridoActividades;
 
     public ControladorActividades(GUI_Menu vistaMenu, Libro modelo, Progreso progreso, int numeroCapitulo) {
         this.vistaMenu = vistaMenu;
@@ -43,9 +44,16 @@ public class ControladorActividades implements ActionListener {
         this.numeroCapitulo = numeroCapitulo;
         indicePregunta = 0;
         preguntaRespondida = false;
+        recorridoActividades= false;
 
         asignarActivi();
     }
+
+    public void setRecorridoActividades(boolean recorridoActividades) {
+        this.recorridoActividades = recorridoActividades;
+    }
+    
+    
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -163,6 +171,10 @@ public class ControladorActividades implements ActionListener {
     }
 
     public void responderPregunta(int opcionSeleccionada) {
+        if (comprobarLimite()) {
+            return;
+        };
+        
         if (preguntaRespondida) {
             return;
         }
@@ -218,6 +230,8 @@ public class ControladorActividades implements ActionListener {
             JOptionPane.showMessageDialog(vistaActividad, "¡La respuesta es incorrecta! "+"\n\n" +pregunta.getPista());
             
         }
+      
+        
     }
 
     public void siguientePregunta() {
@@ -242,7 +256,9 @@ public class ControladorActividades implements ActionListener {
                         "Primero debes responder la pregunta.");
             }
 
+            
             return;
+            
         }
         if (indicePregunta < 4) {
             indicePregunta++;
@@ -269,12 +285,30 @@ public class ControladorActividades implements ActionListener {
                 + (numeroCapitulo + 1) + "!"
         );
 
+//        if (numeroCapitulo < 2) {
+//
+//            ControladorCaps historia = new ControladorCaps(
+//                    vistaMenu, modelo, progreso, numeroCapitulo + 1);
+//
+//            historia.abrirCapitulo();
         if (numeroCapitulo < 2) {
 
-            ControladorCaps historia = new ControladorCaps(
-                    vistaMenu, modelo, progreso, numeroCapitulo + 1);
+            if (recorridoActividades) {
 
-            historia.abrirCapitulo();
+                ControladorActividades actividades
+                        = new ControladorActividades(
+                                vistaMenu, modelo, progreso, numeroCapitulo + 1);
+
+                actividades.setRecorridoActividades(true);
+                actividades.abrirActividad();
+
+            } else {
+
+                ControladorCaps historia = new ControladorCaps(
+                        vistaMenu, modelo, progreso, numeroCapitulo + 1);
+
+        historia.abrirCapitulo();
+    }
 
         } else {
 
@@ -301,7 +335,9 @@ public class ControladorActividades implements ActionListener {
     }
     
     public void responderArrastre() {
-
+        if (comprobarLimite()) {
+            return;
+        }
         PaginaActividad pregunta
                 = modelo.obtenerPregunta(numeroCapitulo, indicePregunta);
 
@@ -331,6 +367,25 @@ public class ControladorActividades implements ActionListener {
                    
          
         }
+        
+        
+    }
+
+    private boolean comprobarLimite() {
+
+        if (progreso.obtenerRespondidas() >= 15) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "¡Ya registraste las 15 preguntas!\n\n"
+                    + "Si deseas hacer de nuevo las actividades"
+                            + " debes salir y volver a entrar al libro para volver a jugar."
+            );
+
+            return true;
+        }
+
+        return false;
     }
 
 }
