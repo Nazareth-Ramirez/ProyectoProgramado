@@ -158,38 +158,23 @@ public class Libro {
         String[] opciones4 = {"El rojo es frío y el naranja es cálido", "Ambos son colores fríos", "Ambos son colores cálidos"};
         String[] opciones5 = {"Limón", "Mandarina", "Uva"};
 
-        preguntas[0][0] = new ActividadMultiple(opciones1, "Rojo y Amarillo", "¿Qué combinación de colores crea el color naranja del pelaje de Toronja?", "Pista: El naranja es el resultado de dos colores cálidos"
-                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 1);
-        preguntas[0][1] = new ActividadMultiple(opciones2, "Rojo, Amarillo y Azul", "¿Cuál grupo contiene los colores primarios?", "Pista: Cada uno de los gatos lleva uno de estos colores"
-                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 2);
-        preguntas[0][2] = new ActividadMultiple(opciones3, "En un huerto bañado por el sol", "¿Dónde encontró Mamá Arcoíris a Toronja al iniciar su búsqueda?", "Pista: En este lugar había mucha luz"
-                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 3);
-        preguntas[0][3] = new ActividadMultiple(opciones4, "Ambos son colores cálidos", "¿Cómo se clasifican los colores del pelaje de Toronja según su temperatura?", "Pista: El pelaje de Toronja se asemeja al fuego"
-                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 4);
-        preguntas[0][4] = new ActividadMultiple(opciones5, "Mandarina", "¿Qué fruto es del mismo color que el pelaje de Toronja?", "Pista: La cáscara de este fruto se pela fácilmente"
-                + "\n¡Vuelve a intentarlo!", "Selecciona la respuesta segun la historia", 5);
+        preguntas[0][0] = new ActividadMultiple(opciones1, "Rojo y Amarillo", "¿Qué combinación de colores crea el color naranja del pelaje de Toronja?", "Recuerda, el naranja es el resultado de combinar rojo y amarillo", "Selecciona la respuesta segun la historia", 1);
+        preguntas[0][1] = new ActividadMultiple(opciones2, "Rojo, Amarillo y Azul", "¿Cuál grupo contiene los colores primarios?", "Recuerda, los colores primarios son el rojo, amarillo y azul", "Selecciona la respuesta segun la historia", 2);
+        preguntas[0][2] = new ActividadMultiple(opciones3, "En un huerto bañado por el sol", "¿Dónde encontró Mamá Arcoíris a Toronja al iniciar su búsqueda?", "Recuerda, Toronja fue encontrado en un huerto", "Selecciona la respuesta segun la historia", 3);
+        preguntas[0][3] = new ActividadMultiple(opciones4, "Ambos son colores cálidos", "¿Cómo se clasifican los colores del pelaje de Toronja según su temperatura?", "Recuerda, el pelaje de Toronja es rojo y naranja, ambos cálidos", "Selecciona la respuesta segun la historia", 4);
+        preguntas[0][4] = new ActividadMultiple(opciones5, "Mandarina", "¿Qué fruto es del mismo color que el pelaje de Toronja?", "Recuerda, la mandarina es de color naranja como el pelaje de Toronja", "Selecciona la respuesta segun la historia", 5);
 
-        preguntas[1][0] = new ActividadVerdaderoFalso(true, "Mamá Arcoíris encontró a Limón escondido entre las ramas de un limonero", "Pista: El color de Limón se confundía entre hojas"
-                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 6);
-        preguntas[1][1] = new ActividadVerdaderoFalso(false, "Los colores del pelaje de Limón pertenecen ambos al grupo de los colores fríos", "Pista: El amarillo transmite energía"
-                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 7);
-        preguntas[1][2] = new ActividadVerdaderoFalso(true, "El color amarillo del pelaje de Limón es el mismo que el de los girasoles", "Pista: Los girasoles son reconocidos por sus petalos amarillos"
-                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 8);
-        preguntas[1][3] = new ActividadVerdaderoFalso(false, "El color verde del pelaje de Limón es un color primario que no necesita mezclarse", "Pista: El verde es el resultado de la combinación de dos colores"
-                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 9);
-        preguntas[1][4] = new ActividadVerdaderoFalso(true, "El verde es un color que se forma combinando amarillo y azul", "Pista: El verde es el resultado de un color frío y uno cálido"
-                + "\n¡Vuelve a intentarlo!", "Indique si el enunciado es verdadero o falso", 10);
+        preguntas[1][0] = new ActividadVerdaderoFalso(true, "Mamá Arcoíris encontró a Limón escondido entre las ramas de un limonero", "Recuerda, el color de Limón se confundía entre hojas del limonero", "Indique si el enunciado es verdadero o falso", 6);
+        preguntas[1][1] = new ActividadVerdaderoFalso(false, "Los colores del pelaje de Limón pertenecen ambos al grupo de los colores fríos", "Recuerda, el amarillo es un color cálido", "Indique si el enunciado es verdadero o falso", 7);
+        preguntas[1][2] = new ActividadVerdaderoFalso(true, "El color amarillo del pelaje de Limón es el mismo que el de los girasoles", "Recuerda, los girasoles son reconocidos por sus petalos amarillos", "Indique si el enunciado es verdadero o falso", 8);
+        preguntas[1][3] = new ActividadVerdaderoFalso(false, "El color verde del pelaje de Limón es un color primario que no necesita mezclarse", "Recuerda, el verde es un color secundario", "Indique si el enunciado es verdadero o falso", 9);
+        preguntas[1][4] = new ActividadVerdaderoFalso(true, "El verde es un color que se forma combinando amarillo y azul", "Recuerda, el verde es el resultado de combinar amarillo y azul", "Indique si el enunciado es verdadero o falso", 10);
 
-        preguntas[2][0] = new ActividadArrastrar("Verde", "Frío", "El color verde es...", "Pista: El verde transmite frescura"
-                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 11);
-        preguntas[2][1] = new ActividadArrastrar("Rojo", "Cálido", "El rojo verde es...", "Pista: El rojo recuerda al fuego"
-                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 12);
-        preguntas[2][2] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Pista: El amarillo transmite energía"
-                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 13);
-        preguntas[2][3] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Pista: El azul refleja la calma"
-                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 14);
-        preguntas[2][4] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Pista: El naranja trnsmite cercanía"
-                + "\n¡Vuelve a intentarlo!", "Clasifica los colores en cálidos o fríos", 15);
+        preguntas[2][0] = new ActividadArrastrar("Verde", "Frío", "El color verde es...", "Recuerda, el verde transmite frescura", "Clasifica los colores en cálidos o fríos", 11);
+        preguntas[2][1] = new ActividadArrastrar("Rojo", "Cálido", "El color rojo es...", "Recuerda, el rojo recuerda al fuego", "Clasifica los colores en cálidos o fríos", 12);
+        preguntas[2][2] = new ActividadArrastrar("Amarillo", "Cálido", "El color amarillo es...", "Recuerda, el amarillo transmite energía", "Clasifica los colores en cálidos o fríos", 13);
+        preguntas[2][3] = new ActividadArrastrar("Azul", "Frío", "El color azul es...", "Recuerda, el azul refleja la calma", "Clasifica los colores en cálidos o fríos", 14);
+        preguntas[2][4] = new ActividadArrastrar("Naranja", "Cálido", "El color naranja es...", "Recuerda, el naranja transmite cercanía", "Clasifica los colores en cálidos o fríos", 15);
 
     }
 
